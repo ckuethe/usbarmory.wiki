@@ -1,0 +1,20 @@
+Based on [[Boundary Devices|http://boundarydevices.com/tag/buildroot/]] posts about [[Buildroot|http://buildroot.uclibc.org/]], here's a way to build a very small image  for the UsbArmory; It's really only good for testing the hardware, and as an example configuration for building more sophisticated embedded devices. It uses
+
+*[[uBoot]]
+*[[Linux]]
+*[[uClibc|http://uclibc.org/]]
+*[[GCC|http://uclibc.org/toolchains.html]]
+*[[dnsmasq|http://www.thekelleys.org.uk/dnsmasq/doc.html]]
+*[[thttpd|http://acme.com/software/thttpd/]]
+*[[Dropbear SSH|https://matt.ucc.asn.au/dropbear/dropbear.html]]
+
+It provides
+
+*CDC-ACM SerialConsole (115200 8N1, root/usbarmory)
+*CDC-ECM Network (DHCP 192.0.2.0/24, RFC3330, SSH, HTTP) 
+*Mass Storage (128MB MSDOS, lolcats and tech docs)
+
+This image contains a pre-generated ssh key authorized to ssh in as "usbarmory", which has sudo access. Do not deploy production devices without regenerating the keys.
+
+This image contains mostly benchmarking tools to help characterize the performance of the device, and test key functionality.
+
