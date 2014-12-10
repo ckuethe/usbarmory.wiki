@@ -1,0 +1,117 @@
+```
+[    0.000000] Booting Linux on physical CPU 0x0
+[    0.000000] Linux version 3.16.2 (ckuethe@ambiflex) (gcc version 4.9.2 (Buildroot 2014.11) ) #1 PREEMPT Tue Dec 9 17:54:56 PST 2014
+[    0.000000] CPU: ARMv7 Processor [412fc085] revision 5 (ARMv7), cr=10c5387d
+[    0.000000] CPU: PIPT / VIPT nonaliasing data cache, VIPT aliasing instruction cache
+[    0.000000] Machine model: Inverse Path USB Armory
+[    0.000000] Memory policy: Data cache writeback
+[    0.000000] On node 0 totalpages: 131072
+[    0.000000] free_area_init_node: node 0, pgdat 803a65d0, node_mem_map 9fbf8000
+[    0.000000]   Normal zone: 1024 pages used for memmap
+[    0.000000]   Normal zone: 0 pages reserved
+[    0.000000]   Normal zone: 131072 pages, LIFO batch:31
+[    0.000000] CPU: All CPU(s) started in SVC mode.
+[    0.000000] pcpu-alloc: s0 r0 d32768 u32768 alloc=1*32768
+[    0.000000] pcpu-alloc: [0] 0 
+[    0.000000] Built 1 zonelists in Zone order, mobility grouping on.  Total pages: 130048
+[    0.000000] Kernel command line: console=ttymxc0,115200 root=/dev/mmcblk0p1 rootwait rw
+[    0.000000] PID hash table entries: 2048 (order: 1, 8192 bytes)
+[    0.000000] Dentry cache hash table entries: 65536 (order: 6, 262144 bytes)
+[    0.000000] Inode-cache hash table entries: 32768 (order: 5, 131072 bytes)
+[    0.000000] Memory: 515844K/524288K available (2652K kernel code, 124K rwdata, 796K rodata, 124K init, 85K bss, 8444K reserved, 0K highmem)
+[    0.000000] Virtual kernel memory layout:
+    vector  : 0xffff0000 - 0xffff1000   (   4 kB)
+    fixmap  : 0xffc00000 - 0xffe00000   (2048 kB)
+    vmalloc : 0xa0800000 - 0xff000000   (1512 MB)
+    lowmem  : 0x80000000 - 0xa0000000   ( 512 MB)
+    pkmap   : 0x7fe00000 - 0x80000000   (   2 MB)
+    modules : 0x7f000000 - 0x7fe00000   (  14 MB)
+      .text : 0x80008000 - 0x80366344   (3449 kB)
+      .init : 0x80367000 - 0x803863e4   ( 125 kB)
+      .data : 0x80388000 - 0x803a7020   ( 125 kB)
+       .bss : 0x803a702c - 0x803bc758   (  86 kB)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] Preemptible hierarchical RCU implementation.
+[    0.000000] NR_IRQS:16 nr_irqs:16 16
+[    0.000000] TrustZone Interrupt Controller (TZIC) initialized
+[    0.000000] CPU identified as i.MX53, silicon rev 2.1
+[    0.000000] Switching to timer-based delay loop
+[    0.000010] sched_clock: 32 bits at 33MHz, resolution 29ns, wraps every 128849015778ns
+[    0.000094] clocksource_of_init: no matching clocksources found
+[    0.000236] Console: colour dummy device 80x30
+[    0.000262] Calibrating delay loop (skipped), value calculated using timer frequency.. 66.66 BogoMIPS (lpj=333333)
+[    0.000278] pid_max: default: 32768 minimum: 301
+[    0.000390] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes)
+[    0.000400] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes)
+[    0.000984] CPU: Testing write buffer coherency: ok
+[    0.001368] Setting up static identity map for 0x70285570 - 0x702855c8
+[    0.002725] devtmpfs: initialized
+[    0.004567] VFP support v0.3: implementor 41 architecture 3 part 30 variant c rev 2
+[    0.004983] pinctrl core: initialized pinctrl subsystem
+[    0.010172] NET: Registered protocol family 16
+[    0.010988] DMA: preallocated 256 KiB pool for atomic coherent allocations
+[    0.011564] cpuidle: using governor ladder
+[    0.011581] cpuidle: using governor menu
+[    0.020949] imx53-pinctrl 53fa8000.iomuxc: initialized IMX pinctrl driver
+[    0.026390] i2c i2c-1: IMX I2C adapter registered
+[    0.027450] i2c i2c-0: IMX I2C adapter registered
+[    0.027577] pps_core: LinuxPPS API ver. 1 registered
+[    0.027585] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.028601] Switched to clocksource mxc_timer1
+[    0.040451] NET: Registered protocol family 2
+[    0.041350] TCP established hash table entries: 4096 (order: 2, 16384 bytes)
+[    0.041406] TCP bind hash table entries: 4096 (order: 2, 16384 bytes)
+[    0.041453] TCP: Hash tables configured (established 4096 bind 4096)
+[    0.041545] TCP: reno registered
+[    0.041557] UDP hash table entries: 256 (order: 0, 4096 bytes)
+[    0.041576] UDP-Lite hash table entries: 256 (order: 0, 4096 bytes)
+[    0.041785] NET: Registered protocol family 1
+[    0.043116] futex hash table entries: 256 (order: -1, 3072 bytes)
+[    0.054222] msgmni has been set to 1007
+[    0.055151] io scheduler noop registered
+[    0.055166] io scheduler deadline registered
+[    0.055425] io scheduler cfq registered (default)
+[    0.056055] imx-sdma 63fb0000.sdma: failed to get firmware from device tree
+[    0.059892] imx-sdma 63fb0000.sdma: initialized
+[    0.131064] Serial: IMX driver
+[    0.131561] 53fbc000.serial: ttymxc0 at MMIO 0x53fbc000 (irq = 47, base_baud = 4166666) is a IMX
+[    0.445964] console [ttymxc0] enabled
+[    0.453651] loop: module loaded
+[    0.460071] sdhci: Secure Digital Host Controller Interface driver
+[    0.464963] sdhci: Copyright(c) Pierre Ossman
+[    0.468027] sdhci-pltfm: SDHCI platform and OF driver helper
+[    0.473123] mmc0: no vqmmc regulator found
+[    0.475929] mmc0: no vmmc regulator found
+[    0.518643] mmc0: SDHCI controller on 50004000.esdhc [50004000.esdhc] using ADMA
+[    0.525724] mmc1: no vqmmc regulator found
+[    0.528532] mmc1: no vmmc regulator found
+[    0.567146] mmc0: host does not support reading read-only switch. assuming write-enable.
+[    0.573993] mmc1: SDHCI controller on 50020000.esdhc [50020000.esdhc] using ADMA
+[    0.580852] TCP: cubic registered
+[    0.584014] mmc0: new high speed SDHC card at address ba66
+[    0.588690] NET: Registered protocol family 17
+[    0.592316] mmcblk0: mmc0:ba66 SU04G 3.69 GiB 
+[    0.596995] drivers/rtc/hctosys.c: unable to open rtc device (rtc0)
+[    0.602170]  mmcblk0: p1 p2
+[    0.617099] EXT4-fs (mmcblk0p1): couldn't mount as ext3 due to feature incompatibilities
+[    0.624919] EXT4-fs (mmcblk0p1): couldn't mount as ext2 due to feature incompatibilities
+[    0.753799] EXT4-fs (mmcblk0p1): mounted filesystem with ordered data mode. Opts: (null)
+[    0.760721] VFS: Mounted root (ext4 filesystem) on device 179:1.
+[    0.766931] devtmpfs: mounted
+[    0.768881] Freeing unused kernel memory: 124K (80367000 - 80386000)
+[    0.879915] EXT4-fs (mmcblk0p1): re-mounted. Opts: (null)
+[    1.071191] using random self ethernet address
+[    1.074359] using random host ethernet address
+[    1.087679] using random self ethernet address
+[    1.091121] using random host ethernet address
+[    1.107620] Number of LUNs=8
+[    1.109387] Mass Storage Function, version: 2009/09/11
+[    1.113234] LUN: removable file: (no medium)
+[    1.146440] usb0: HOST MAC 48:6f:73:74:50:43
+[    1.149787] usb0: MAC 42:61:64:55:53:42
+[    1.153099] usb1: HOST MAC 48:6f:73:74:50:43
+[    1.156103] usb1: MAC 42:61:64:55:53:42
+[    1.237227] random: dd urandom read with 22 bits of entropy available
+[    1.658207] configfs-gadget gadget: high-speed config #1: c
+[   11.527700] random: nonblocking pool is initialized
+```
