@@ -1,0 +1,8 @@
+Inspired by [[Boundary Devices|http://boundarydevices.com/tag/buildroot/]], a sample configuration using [[Buildroot|http://buildroot.uclibc.org/]] has been prepared for UsbArmory; It's really only good for testing the hardware, and as an example configuration for building more sophisticated embedded devices.
+
+*CDC-ACM serial console: 115200 8N1
+*CDC-ECM network: 192.0.2.1/30 (RFC3330) DHCP, SSH, HTTP 
+*Mass Storage: 32MB MSDOS, lolcats and tech docs
+
+[[This image|https://github.com/ckuethe/usbarmory/tree/master/buildroot]] contains a pre-generated ssh key authorized to ssh in as "usbarmory", which has sudo access. Do not deploy production devices without regenerating the keys; log in as root:usbarmory . Various tools are provided to help characterize the performance of the device, and test key functionality.
+
