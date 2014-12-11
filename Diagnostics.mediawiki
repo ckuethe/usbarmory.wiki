@@ -1,0 +1,15 @@
+The on-board diagnostic suite can be used to run a full test of the board
+
+*https://cache.freescale.com/files/32bit/doc/user_guide/IMX53QSBRM.pdf
+*http://cache.freescale.com/files/32bit/software/imx_codecs/201139_mx53_sbrth_lcb_release.tar.gz
+*http://www.element14.com/community/docs/DOC-60282/l/freescale-imx53qsbobds-on-board-diagnostic-suit-for-the-imx53-quick-start-board
+
+```
+=> ext2ls mmc 0:1 /boot
+<DIR>       4096 .
+<DIR>       4096 ..
+          639504 obds.bin
+=> ext2load mmc 0:1 0x70800000 /boot/obds.bin ; go 70800000
+639504 bytes read in 85 ms (7.2 MiB/s)
+## Starting application at 0x70800000 ...
+```
