@@ -1,8 +1,8 @@
-The UsbArmory doesn't have a battery-backed clock, so it loses time at reboot.
+The UsbArmory doesn't have a battery-backed real time clock, so it forgets the time at reboot.
 
-Among the additional packages that should be installed are ntpdate and ntp; these can be used to set the clock as soon as network is available, and then maintain time as long as power is available.
+Among the additional packages that should be installed are ntpdate and ntp; these can be used to set the clock as soon as network is available, and then maintain time as long as power is available. My particular device needs a -28.7ppm correction - yours will vary.
 
-Some Unix-like operating systems (eg. [[NetBSD|http://cvsweb.netbsd.org/bsdweb.cgi/src/sys/kern/kern_todr.c?rev=1.37]]) are able to approximate the time from the filesystem. Here's a way to do that
+Some Unix-like operating systems (eg. [[NetBSD|http://cvsweb.netbsd.org/bsdweb.cgi/src/sys/kern/kern_todr.c?rev=1.37]]) are able to approximate the time from the filesystem. Here's a way to emulate that, so in the absence of network time you can at least count power-on time.
 
 ```
 #cat > init.d/fstime.sh <<EOF
