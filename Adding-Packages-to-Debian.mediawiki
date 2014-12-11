@@ -29,5 +29,5 @@ apt-get clean
 ```
 
 Extra bonus - have a look at these if you need a reminder how to configure service startup
-*http://www.jamescoyle.net/cheat-sheets/791-update-rc-d-cheat-sheet
-*http://www.debuntu.org/how-to-managing-services-with-update-rc-d/
+*[[http://www.jamescoyle.net/cheat-sheets/791-update-rc-d-cheat-sheet]]
+*[[http://www.debuntu.org/how-to-managing-services-with-update-rc-d/]]
