@@ -1,3 +1,17 @@
+The Buildroot image includes some benchmark tools:
+*openssl
+*whetstone
+*dhrystone
+*lmbench
+*tinymembench
+*cache_calibrator
+*ramspeed
+*netperf
+*stress
+*fio
+*iozone
+*bonnie++
+
 ```
 # whetstone 100000
 Loops: 100000, Iterations: 1, Duration: 35 sec.
