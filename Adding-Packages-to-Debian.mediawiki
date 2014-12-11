@@ -1,0 +1,24 @@
+```
+chroot /mnt
+cat >> /etc/apt/sources.list << EOF
+deb http://http.debian.net/debian wheezy main contrib non-free
+deb http://http.debian.net/debian wheezy-updates main contrib non-free
+deb http://security.debian.org/ wheezy/updates main contrib non-free
+EOF
+
+cat > /usr/sbin/policy-rc.d << EOF
+#!/bin/sh
+#https://major.io/2014/06/26/install-debian-packages-without-starting-daemons/
+echo "All runlevel operations denied by policy" >&2
+exit 101
+EOF
+chmod 0555 /usr/sbin/policy-rc.d
+
+apt-get update
+apt-get install ...
+apt-get clean
+```
+
+*https://wiki.debian.org/ArmHardFloatChroot
+*http://www.jamescoyle.net/cheat-sheets/791-update-rc-d-cheat-sheet
+*http://www.debuntu.org/how-to-managing-services-with-update-rc-d/
