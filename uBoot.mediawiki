@@ -13,7 +13,7 @@ setenv bootargs "${bootargs} ${bootargs_disk} ${bootargs_debug}"
 boot
 ```
 
-It is possible to load a kernel over the SerialConsole using the xmodem or ymodem protocols. Below is an example of this; don't worry about the panic, it's because of the unformatted microsd card.
+It is possible to load a kernel over the [[Serial Console]] using the xmodem or ymodem protocols. Below is an example of this; don't worry about the panic, it's because of the unformatted microsd card.
 
 ```
 loady 0x71000000
