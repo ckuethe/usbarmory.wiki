@@ -2,7 +2,8 @@
 
 Bringing up a fresh USB armory should require nothing more than the USB Armory itself, and an SD card. Here's how to do that.
 
-* Insulate the top of the microsd holder or the back of the board with tape; this is to prevent unwanted contact when opening the holder after the device is powered on (insert photo here)
+* Insulate the top of the microsd holder or the back of the board with tape; this is to prevent unwanted contact when opening the holder after the device is powered on
+![](https://raw.githubusercontent.com/ckuethe/usbarmory/master/images/epoxy.jpg)
 * Ensure that there is no microsd in the Armory.
 * Connect the Armory to the host - a short USB extension cable will make this easier
 * Wait for the LED to dim, and the host to detect the Armory. It should show up as "SE Blank Rita"
