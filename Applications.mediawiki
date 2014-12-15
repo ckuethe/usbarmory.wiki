@@ -1,7 +1,7 @@
 *[[KeePass|http://blog.sukria.net/2013/08/27/webkeepass-or-how-to-build-your-own-cloud-aware-keyring/]]
 **FUSE interface for manipulating passwords, like configfs?
-**http://www.stavros.io/posts/python-fuse-filesystem/
-**https://www.google.com/search?q=keepass+python
+**[[http://www.stavros.io/posts/python-fuse-filesystem/]]
+**[[https://www.google.com/search?q=keepass+python]]
 *Storage
 **[[USB Storage|http://boundarydevices.com/u-boot-usb-mass-storage-gadget/]]
 **NFS/SMB server
