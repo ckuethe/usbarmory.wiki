@@ -1,0 +1,23 @@
+*[[KeePass|http://blog.sukria.net/2013/08/27/webkeepass-or-how-to-build-your-own-cloud-aware-keyring/]]
+**FUSE interface for manipulating passwords, like configfs?
+**http://www.stavros.io/posts/python-fuse-filesystem/
+**https://www.google.com/search?q=keepass+python
+*Storage
+**[[USB Storage|http://boundarydevices.com/u-boot-usb-mass-storage-gadget/]]
+**NFS/SMB server
+**encryption
+***ecryptfs, can mount on other linux machines
+***gpg sign/encrypt
+**clamav onboard scanner?
+*[[HSM|http://cryptosense.com/building-a-raspberry-pi-hsm-for-rsa-2014/]]
+**Key operations in [[TrustZone|http://genode.org/documentation/articles/trustzone]]?
+**[[SAHARA|http://www.freescale.com/webapp/sps/site/overview.jsp?code=NETWORK_SECURITY_CRYPTOG]] cryptographic acceleration ([[Not yet committed|http://marc.info/?l=linux-crypto-vger&w=2&r=1&s=sahara&q=t]])
+**[[smartcard|http://frankmorgner.github.io/vsmartcard/]] [[emulation|https://frankmorgner.github.io/vsmartcard/ccid/README.html]]
+**[[PKCS11 HSM|https://www.opendnssec.org/softhsm/]]
+*Personal Private Browser
+**[[TOR Proxy|http://www.makeuseof.com/tag/build-your-own-safeplug-tor-proxy-box/]]
+**PORTAL
+**Browser runs on Armory, VNC in?
+*[[OTP Token|http://www.nongnu.org/oath-toolkit/]]
+**Cisco-like CLI for manipulating tokens
+*Software Defined Radio controller?
