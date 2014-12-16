@@ -20,6 +20,17 @@ Additionally, the USB Armory can emulate a USB CDC-ACM serial device. To use thi
 modprobe g_serial use_acm=1
 
 echo 'GS0::respawn:/sbin/getty -L ttyGS0 115200 vt100' >> /etc/inittab
+-or-
+echo 'GS0::respawn:-/bin/sh' >> /etc/inittab  # unauthenticated root shell, for testing
 echo 'ttyGS0' >> /etc/securetty
 kill -HUP 1
+```
+
+Then you can connect to the exported serial port:
+```
+minicom -b 115200 -8 -D /dev/ttyACM0
+-or-
+screen /dev/ttyACM0 115200 8N1
+-or-
+picocom -b 115200 -p n -d 8 /dev/ttyACM0
 ```
