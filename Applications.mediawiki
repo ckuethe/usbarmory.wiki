@@ -21,3 +21,4 @@
 *[[OTP Token|http://www.nongnu.org/oath-toolkit/]]
 **Cisco-like CLI for manipulating tokens
 *Software Defined Radio controller?
+*[[InversePath's ideas|https://github.com/inversepath/usbarmory/wiki/Applications]]
