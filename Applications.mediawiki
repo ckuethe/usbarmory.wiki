@@ -6,11 +6,11 @@
 **[[USB Storage|http://boundarydevices.com/u-boot-usb-mass-storage-gadget/]]
 **NFS/SMB server
 **encryption
-***ecryptfs, can mount on other linux machines
+***ecryptfs the backing store, can mount the partition on other linux machines
 ***gpg sign/encrypt
 **clamav onboard scanner?
 *[[HSM|http://cryptosense.com/building-a-raspberry-pi-hsm-for-rsa-2014/]]
-**Key operations in [[TrustZone|http://genode.org/documentation/articles/trustzone]]?
+**Key operations in [[TrustZone|http://genode.org/documentation/articles/trustzone]], Linux runs in unprivileged domain?
 **[[SAHARA|http://www.freescale.com/webapp/sps/site/overview.jsp?code=NETWORK_SECURITY_CRYPTOG]] cryptographic acceleration ([[Not yet committed|http://marc.info/?l=linux-crypto-vger&w=2&r=1&s=sahara&q=t]])
 **[[smartcard|http://frankmorgner.github.io/vsmartcard/]] [[emulation|https://frankmorgner.github.io/vsmartcard/ccid/README.html]]
 **[[PKCS11 HSM|https://www.opendnssec.org/softhsm/]]
