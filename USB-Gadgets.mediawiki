@@ -87,9 +87,11 @@ echo 1 > /proc/sys/net/ipv4/ip_forward
 *use serial console to configure [[uBoot]]
 *reboot
 
-''Multifunction Devices''
-*gadgetfs?
-*configfs?
+''Approaches to Multifunction Devices''
+*[[gadgetfs|https://github.com/libusbg/libusbg]]?
+*[[hid-gadgetfs|http://hid-gadgetfs.sourceforge.net/]]
+*[[configfs|https://wiki.tizen.org/wiki/USB/Linux_USB_Layers/Configfs_Composite_Gadget]]?
+*[[functionfs|http://lwn.net/Articles/382480/]]?
 *monolithic composite module?
 *how to route some functions to kernel (eem, acm) and some to userland (smartcard)
 *how to dynamically reconfigure; add remove function without disturbing others? emulate hub?
