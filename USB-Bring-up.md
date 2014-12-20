@@ -6,7 +6,7 @@ Bringing up a fresh USB armory should require nothing more than the USB Armory i
 ![](https://raw.githubusercontent.com/ckuethe/usbarmory/master/images/epoxy.jpg)
 * Ensure that there is no microsd in the Armory.
 * Connect the Armory to the host - a short USB extension cable will make this easier
-* Wait for the LED to dim, and the host to detect the Armory. It should show up as "SE Blank Rita"
+* Wait for the LED to dim, and the host to detect the Armory. It should show up as "SE Blank RITA"
 ```
 [320196.125577] usb 1-1.2: new high-speed USB device number 68 using ehci-pci
 [320196.219456] usb 1-1.2: New USB device found, idVendor=15a2, idProduct=004e
@@ -15,7 +15,7 @@ Bringing up a fresh USB armory should require nothing more than the USB Armory i
 [320196.219476] usb 1-1.2: Manufacturer: Freescale SemiConductor Inc 
 ```
 * Carefully install the the microsd card
-* use `imx_usb_loader u-boot.imx` to inject [uBoot] into the Armory
+* use `imx_usb_loader u-boot.imx` to inject [uBoot](../uBoot) into the Armory
 ```
 $ ./imx_usb ../uboot/u-boot.imx 
 config file <./imx_usb.conf>
@@ -53,7 +53,7 @@ loading binary file(../uboot/u-boot.imx) to 777ff400, skip=0, fsize=3ac00 type=a
 HAB security state: development mode (0x88888888)
 ```
 * uBoot is now running, connect to its console
-    * A [Bus Pirate] will work for the hardware console
+    * A [Bus Pirate](../Bus Pirate) will work for the hardware console
     * uBoot's usb console
 
 [Commit e6607cffef](https://github.com/ckuethe/u-boot-usbarmory/commit/e6607cffef965011ef0ddc0fbe6f4b7c0d53aeec) may serve as an example of how to enable UMS.  
