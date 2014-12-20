@@ -1,4 +1,4 @@
-''USB Armory''
+''On the USB Armory''
 
 ```
 #!/bin/bash
@@ -70,7 +70,7 @@ ifconfig $N 6.0.0.1 netmask 255.255.255.252 up
 route add -net default gw 6.0.0.2
 ```
 
-''Host''
+''On the Host''
 
 ```
 rmmod cdc_subset
@@ -86,6 +86,13 @@ echo 1 > /proc/sys/net/ipv4/ip_forward
 *partition, format, install over usb
 *use serial console to configure [[uBoot]]
 *reboot
+
+''Multifunction Devices''
+*gadgetfs?
+*configfs?
+*monolithic composite module?
+*how to route some functions to kernel (eem, acm) and some to userland (smartcard)
+*how to dynamically reconfigure; add remove function without disturbing others? emulate hub?
 
 ''Links''
 
