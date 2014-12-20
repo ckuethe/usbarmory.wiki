@@ -54,7 +54,10 @@ HAB security state: development mode (0x88888888)
 ```
 * uBoot is now running, connect to its console
     * A [Bus Pirate] will work for the hardware console
-    * uBoot's usb console 
+    * uBoot's usb console
+
+[Commit e6607cffef](https://github.com/ckuethe/u-boot-usbarmory/commit/e6607cffef965011ef0ddc0fbe6f4b7c0d53aeec) may serve as an example of how to enable UMS. 
+
 ```
 U-Boot 2014.07 (Nov 29 2014 - 16:07:25)
 
