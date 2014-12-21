@@ -1,6 +1,4 @@
-UsbArmory uses serial at 115200 8N1 - no flow control - to interact with [[uBoot]] and the console. One possible interface is the BusPirate.
-
-''TODO: check compatibility with Arduino-style FTDI-compatible cables''
+UsbArmory uses serial at 115200 8N1 - no flow control - to interact with [[uBoot]] and the console. One possible interface is the BusPirate. Arduino-style "FTDI" cables will not work.
 
 The minimal set of [[pins to be connected|https://github.com/inversepath/usbarmory/wiki/GPIOs]] are:
 
