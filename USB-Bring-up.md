@@ -56,7 +56,7 @@ HAB security state: development mode (0x88888888)
     * A [Bus Pirate](../Bus Pirate) will work for the hardware console
     * uBoot's usb console
 
-[Commit e6607cffef](https://github.com/ckuethe/u-boot-usbarmory/commit/e6607cffef965011ef0ddc0fbe6f4b7c0d53aeec) may serve as an example of how to enable UMS.  
+Commits [d67b0d97b1](https://github.com/ckuethe/u-boot-usbarmory/commit/d67b0d97b156f9ec2fc4c838d84b1e510d6e49b4) and [e6607cffef](https://github.com/ckuethe/u-boot-usbarmory/commit/e6607cffef965011ef0ddc0fbe6f4b7c0d53aeec) may serve as an example of how to enable UMS.  
 [Various references](https://github.com/inversepath/u-boot-usbarmory/search?q=usbtty&type=Code) on the use of usbtty.
 
 ```
