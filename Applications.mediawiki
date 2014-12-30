@@ -11,7 +11,8 @@
 **clamav onboard scanner?
 *[[HSM|http://cryptosense.com/building-a-raspberry-pi-hsm-for-rsa-2014/]]
 **Key operations in [[TrustZone|http://genode.org/documentation/articles/trustzone]], Linux runs in [[unprivileged domain|https://github.com/genodelabs/genode/search?q=trustzone]]?
-**[[SAHARA|http://www.freescale.com/webapp/sps/site/overview.jsp?code=NETWORK_SECURITY_CRYPTOG]] cryptographic acceleration ([[Committed|http://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/commit/?id=5ed903b3f567616deddf6bfa513ee7b1fc]] to [[HEAD|http://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/commit/?id=5a2bb93f599247e049f5ae06a573f1152987c572]])
+**[[SAHARA|http://www.freescale.com/webapp/sps/site/overview.jsp?code=NETWORK_SECURITY_CRYPTOG]] cryptographic acceleration ([[Merged in linux-next|https://git.kernel.org/cgit/linux/kernel/git/next/linux-next.git/commit/?id=e3aa91a7cb21a595169b20c64f63ca39a91a0c43]])
+
 **[[smartcard|http://frankmorgner.github.io/vsmartcard/]] [[emulation|https://frankmorgner.github.io/vsmartcard/ccid/README.html]]
 **[[PKCS11 HSM|https://www.opendnssec.org/softhsm/]]
 *Personal Private Browser
