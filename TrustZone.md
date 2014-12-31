@@ -10,6 +10,7 @@
 * [[http://stackoverflow.com/questions/22321183/arm-trustzone-hypervisor-hypervisor-functionality-without-virtualization-exten]]
 * [[http://www.cs.helsinki.fi/group/secures/CCS-tutorial/tutorial-slides.pdf]]
 * [[http://www.diva-portal.org/smash/get/diva2:679953/FULLTEXT01.pdf]]
+* [[http://www.linaro.org/blog/core-dump/arm-trustzone-qemu/]]
 * [[http://www.linuxplumbersconf.net/2014/ocw//system/presentations/1977/original/tz_plumbers.pdf]]
 * [[http://www.opentrustzone.org/OpenTrustZone.pdf]]
 * [[http://www.openvirtualization.org/open-source-arm-trustzone.html]]
