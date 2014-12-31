@@ -15,6 +15,7 @@
 * [[http://www.openvirtualization.org/open-source-arm-trustzone.html]]
 * [[http://www.sierraware.com/sierraware_tee_hypervisor_overview.pdf]]
 * [[https://eprint.iacr.org/2014/464.pdf]]
+* [[https://freescale.hosted.jivesoftware.com/thread/260817]]
 * [[https://github.com/ARM-software/arm-trusted-firmware]]
 * [[https://github.com/genodelabs/genode/search?q=trustzone]]
 * [[https://www.blackhat.com/docs/us-14/materials/us-14-Rosenberg-Reflections-on-Trusting-TrustZone.pdf]]
