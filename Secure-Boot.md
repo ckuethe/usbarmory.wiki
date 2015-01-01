@@ -4,9 +4,16 @@
 * [[http://bunniefoo.com/novena/IMX6DQ6SDLSRM_security.pdf]]
 * [[http://www.denx-cs.de/doku/?q=m28verifiedboot]]
 * [[http://lwn.net/Articles/571031/]]
+* [[https://community.freescale.com/docs/DOC-96451]]
+* [[https://community.freescale.com/docs/DOC-96409]]
+* [[https://community.freescale.com/thread/264827]]
 * [[https://github.com/ckuethe/uboot-denx/tree/master/doc/uImage.FIT]]
+* [[https://github.com/ckuethe/uboot-denx/blob/master/doc/README.mxc_hab]]
+* [[http://www.edlangley.co.uk/blog/2014/06/rescuing-bricked-secure-mode-i.mx6/]]
 * [[http://events.linuxfoundation.org/sites/events/files/slides/elce-2014.pdf]]
 * [[http://www.denx.de/wiki/pub/U-Boot/MiniSummitELCE2013/U-Boot_verified_RSA_boot_flow_on_arm_target.pdf]]
+* [[https://github.com/rabeeh/android-imx6-kitkat/blob/master/platform/external/linux-test.git/0328-ENGR00217417-MX6-Provide-Secure-Boot-releated-config.patch]]
+* [[https://github.com/rabeeh/android-imx6-kitkat/blob/master/platform/external/linux-test.git/0376-ENGR00000000-secure-boot-add-support-for-V2012-Secur.patch]]
 
 ## HowTo
 1. uboot: make vexpress_ca9x4_config
