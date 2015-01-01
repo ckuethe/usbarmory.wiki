@@ -16,6 +16,7 @@
 1. uboot: do some stuff to make a signed FIT ...
 1. qemu: how to emulate high assurance boot with code signing in qemu?
 1. qemu: how to boot a disk image through uboot?
+1. linux/uboot: build small verified initrd, embedded in the FIT?
 1. linux: how to verify disk integrity?
 1. linux: how to sign userland?
 1. linux: how to execute only signed userland?
