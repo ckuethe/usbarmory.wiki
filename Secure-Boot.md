@@ -4,6 +4,7 @@
 * [[http://bunniefoo.com/novena/IMX6DQ6SDLSRM_security.pdf]]
 * [[http://www.denx-cs.de/doku/?q=m28verifiedboot]]
 * [[http://lwn.net/Articles/571031/]]
+* [[https://github.com/ckuethe/uboot-denx/tree/master/doc/uImage.FIT]]
 * [[http://events.linuxfoundation.org/sites/events/files/slides/elce-2014.pdf]]
 * [[http://www.denx.de/wiki/pub/U-Boot/MiniSummitELCE2013/U-Boot_verified_RSA_boot_flow_on_arm_target.pdf]]
 
