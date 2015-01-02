@@ -138,3 +138,5 @@ root@usbarmory:~# cat /etc/fw_env.config
 # Device name    NVRAM offset    Env. size
 /dev/mmcblk0     0x60000         0x2000
 ```
+
+Note: NVRAM size and offset may change with future versions of u-Boot to allow for more features and a larger environment.
