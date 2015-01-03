@@ -14,6 +14,6 @@ This looks a lot like [[Manual Build]]. Build [[QEMU uBoot]] and [[QEMU Kernel]]
     $ rsync -rv /tmp/linux-trustzone/ /mnt
     $ umount /mnt/boot
     $ umount /mnt
-    $ cp /tmp/linux-trustzone/boot/uboot.bin pflash.img
-    $ truncate --size 64M pflash.img
-
+    $ cp /tmp/linux-trustzone/boot/uboot.bin pflash_0.img
+    $ truncate --size 64M pflash_0.img
+    $ truncate --size 64M pflash_1.img
