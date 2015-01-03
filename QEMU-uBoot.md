@@ -2,7 +2,7 @@ QEMU does not support the MX53QSB, but it does support Cortex-A9 on a Versatile 
  
     $ make vexpress_ca9x4_config
     $ vi include/configs/vexpress_common.h  # add CONFIG_RSA, CONFIG_FIT_SIGNATURE, CONFIG_CMD_EXT2 
-    $ make menuconfig # enable ext2/ext4, RSA/FIT support
+    $ make oldconfig  # or menuconfig
     $ env CROSS_COMPILE=arm-linux-gnueabihf- make -j4
     $ D=/tmp/linux-trustzone/boot
     $ mkdir -p $D
