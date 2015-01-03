@@ -1,6 +1,6 @@
 You can skip this page if you're already familiar with debian package management.
 
-## Adding sources to Debian
+### Adding sources to Debian
 ```
 chroot /mnt # not necessary if you're doing this on the Armory itself
 cat >> /etc/apt/sources.list << EOF
@@ -10,7 +10,7 @@ deb http://security.debian.org/ wheezy/updates main contrib non-free
 EOF
 ```
 
-## Preventing daemons from starting immediately after being installed
+### Preventing daemons from starting immediately after being installed
 ```
 cat > /usr/sbin/policy-rc.d << EOF
 #!/bin/sh
@@ -21,7 +21,7 @@ EOF
 chmod 0555 /usr/sbin/policy-rc.d
 ```
 
-## Updating and installing packages
+### Updating and installing packages
 ```
 apt-get update
 apt-cache search openssh
@@ -29,6 +29,19 @@ apt-get install tor openvpn openssh-server  # see, this is why you don't autosta
 apt-get clean
 ```
 
-Extra bonus - have a look at these if you need a reminder how to configure service startup
-*[[http://www.jamescoyle.net/cheat-sheets/791-update-rc-d-cheat-sheet]]
-*[[http://www.debuntu.org/how-to-managing-services-with-update-rc-d/]]
+### Managing service startup
+```
+$ service --status-all
+$ service openvpn start
+$ service openvpn status
+$ service openvpn stop
+
+# http://www.debuntu.org/how-to-managing-services-with-update-rc-d/
+$ update-rc.d -f tor remove
+$ update-rc.d tor defaults
+$ update-rc.d tor defaults 91
+$ update-rc.d tor defaults 20 80
+$ update-rc.d tor stop 80 0 1 2 3 4 5 6 .
+$ update-rc.d tor start 20 2 3 4 5 . stop 80 0 1 6 .
+$ update-rc.d tor start 20 2 3 4 . start 30 5 . stop 80 0 1 6 .
+```
