@@ -10,5 +10,6 @@ QEMU does not support the MX53QSB, but it does support Cortex-A9 on a Versatile 
     $ mv $D/u-boot $D/u-boot.elf
 
 Once the [[QEMU MicroSD]] has been prepared, it can be booted with
-     $ qemu-system-arm-trustzone -M vexpress-a9 -m 1024M -no-reboot -net user -net nic,model=lan9118 -nographic -drive format=raw,media=disk,if=sd,file=usbarmory_rootfs.img,index=0 -kernel linux-trustzone/boot/u-boot
+
+    $ qemu-system-arm-trustzone -M vexpress-a9 -m 1024M -no-reboot -net user -net nic,model=lan9118 -nographic -drive format=raw,media=disk,if=sd,file=usbarmory_rootfs.img,index=0 -kernel linux-trustzone/boot/u-boot
 
