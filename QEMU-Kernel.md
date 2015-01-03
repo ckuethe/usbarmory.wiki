@@ -2,7 +2,6 @@ QEMU does not support the MX53QSB, but it does support Cortex-A9 on a Versatile 
 
     $ wget https://www.kernel.org/pub/linux/kernel/v3.x/testing/linux-3.19-rc2.tar.xz
     $ tar xf linux-3.19-rc2.tar.xz
-    $ make vexpress_defconfig
     $ export ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf-
     $ make vexpress_defconfig
     $ make menuconfig  # add "console=ttyAMA0,115200 panic=5" to default kernel args, other features ...
