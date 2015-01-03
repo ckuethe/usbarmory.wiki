@@ -18,7 +18,7 @@ boot
 It is possible to load a kernel over the [[Serial Console]] using the xmodem or ymodem protocols. Below is an example of this; don't worry about the panic, it's because of the unformatted microsd card.
 
 ```
-loady 0x71000000
+=> loady 0x71000000
 ## Ready for binary (ymodem) download to 0x71000000 at 115200 bps...
 C146(SOH)/0(STX)/0(CAN) packets, 5 retries
 ## Total Size      = 0x000047b1 = 18353 Bytes
