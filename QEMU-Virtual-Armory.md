@@ -14,10 +14,11 @@ QEMU-Trustzone is Linaro's patch of QEMU with [[TrustZone]] support.
 
 To test the new qemu binary without using trustzone
 
-    $ ~/bin/qemu-system-arm-trustzone -kernel $PATH_TO_KERNEL/zImage -M vexpress-a9 -dtb PATH_TO_DTB/vexpress-v2p-ca9.dtb -m 512 -append 'console=ttyAMA0,38400n8' -serial stdio -initrd $PATH_TO_INITRD/initrd.img
+    $ ~/bin/qemu-system-arm-trustzone -M vexpress-a9 -m 1024M -serial stdio -kernel $PATH_TO_KERNEL/zImage -dtb PATH_TO_DTB/vexpress-v2p-ca9.dtb -append 'console=ttyAMA0,38400n8' -initrd $PATH_TO_INITRD/initrd.img
 
 To test the new qemu with trustzone (not sure if this works yet)
-    $ ~/bin/qemu-system-arm-trustzone -bios $PATH_TO_IMAGE/image -M vexpress-a9 -cpu cortex-a9 -m 1024 -append 'console=ttyAMA0,38400n8' -serial stdio
+
+    $ ~/bin/qemu-system-arm-trustzone -M vexpress-a9 -m 1024M -serial stdio -bios $PATH_TO_IMAGE/image -append 'console=ttyAMA0,38400n8'
 
 ## QEMU-uBoot
 
@@ -57,6 +58,30 @@ The following [[uBoot]] commands are required for the previous qemu command to w
     $ make modules_install INSTALL_MOD_PATH=/tmp/linux-trustzone
 
 ## QEMU-Storage
+
+Disabling huge file support on the file system is necessary unless the kernel has been built with `CONFIG_LBDAF`, which is not the default for the Versatile Express.
+
+Also have a look at [[Debian Package Management]] and install `mtd-utils` `uboot-envtools` `dosfstools` into the image.
+
+    $ cp /tmp/linux-trustzone/boot/uboot.bin pflash_0.img
+    $ truncate --size 64M pflash_0.img
+    $ truncate --size 64M pflash_1.img
+    $ truncate --size 1G Q_sbarmory.img
+    $ losetup --find --show Q_sbarmory.img # assuming this returns "/dev/loop0"
+    $ parted /dev/loop0 --script mklabel msdos
+    $ parted /dev/loop0 --script mkpart primary fat32 2M 30M
+    $ parted /dev/loop0 --script mkpart primary ext4 32M 100%
+    $ mkfs.vfat -n UBOOT /dev/loop0p1
+    $ mkfs.ext4 -O ^huge_files -L usbarmory /dev/loop0p2
+    $ mount /dev/loop0p2 /mnt
+    $ mkdir /mnt/boot
+    $ mount /dev/loop0p1 /mnt/boot/
+    $ qemu-debootstrap --arch=armhf wheezy /mnt https://mirrors.kernel.org/debian/
+    $ rsync -rv /tmp/linux-trustzone/ /mnt
+    $ chroot /mnt # do stuff...
+    $ umount /mnt/boot
+    $ umount /mnt
+
 ## Run it!
     $
 	~/bin/qemu-system-arm-trustzone -M vexpress-a9 -m 1024M -no-reboot -net user -net nic,model=lan9118 -nographic -sandbox enable=on -drive format=raw,if=pflash,file=pflash.img -drive format=raw,if=sd,file=usbarmory_rootfs.img 
