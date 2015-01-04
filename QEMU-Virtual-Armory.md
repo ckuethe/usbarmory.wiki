@@ -37,8 +37,8 @@ Also have a look at [[Debian Package Management]] and consider installing `mtd-u
     $ truncate --size 1G Q_sbarmory.img
     $ L=$(losetup --find --show Q_sbarmory.img) # assuming this returns "/dev/loop0"
     $ parted $L --script mklabel msdos
-    $ parted $L --script mkpart primary ext4 2M 100%
-    $ mkfs.ext4 -O ^huge_files -L usbarmory /dev/loop0p1
+    $ parted $L --script mkpart primary ext4 4M 100%
+    $ mkfs.ext4 -O ^huge_file -L usbarmory /dev/loop0p1
     $ mount /dev/loop0p1 /mnt
     $ qemu-debootstrap --arch=armhf wheezy /mnt https://mirrors.kernel.org/debian/
     $ rsync -rv /tmp/linux-trustzone/ /mnt
