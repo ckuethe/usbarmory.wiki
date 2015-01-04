@@ -1,4 +1,6 @@
-This looks a lot like [[Manual Build]]. Build [[QEMU uBoot]] and [[QEMU Kernel]] first, and maybe have a look at [[Debian Package Management]]...
+This looks a lot like [[Manual Build]]. Build [[QEMU uBoot]] and [[QEMU Kernel]] first.
+
+Also have a look at [[Debian Package Management]] and install `mtd-utils` `uboot-envtools` `dosfstools` into the image.
 
     $ cp /tmp/linux-trustzone/boot/uboot.bin pflash_0.img
     $ truncate --size 64M pflash_0.img
@@ -15,5 +17,6 @@ This looks a lot like [[Manual Build]]. Build [[QEMU uBoot]] and [[QEMU Kernel]]
     $ mount /dev/loop0p1 /mnt/boot/
     $ qemu-debootstrap --arch=armhf wheezy /mnt https://mirrors.kernel.org/debian/
     $ rsync -rv /tmp/linux-trustzone/ /mnt
+    $ chroot /mnt # do stuff...
     $ umount /mnt/boot
     $ umount /mnt
