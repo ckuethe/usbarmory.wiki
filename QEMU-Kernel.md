@@ -6,7 +6,8 @@ The configuration below assumes a Versatile Express board; no attempt has been m
     $ tar xf linux-3.19-rc2.tar.xz
     $ export ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf-
     $ make vexpress_defconfig
-    $ make menuconfig  # add "console=ttyAMA0,115200 panic=5" to default kernel args, other features ...
+    # add "console=ttyAMA0,115200 panic=5" to kernel args, Block Layer > Large Files
+    $ make menuconfig
     $ make -j4 zImage uImage LOADADDR=0x04080000 dtbs modules
     $ mkdir -p /tmp/linux-trustzone/boot
     $ cp arch/arm/boot/{,z,u}Image arch/arm/boot/dts/vexpress*ca9*dtb /tmp/linux-trustzone/boot/
