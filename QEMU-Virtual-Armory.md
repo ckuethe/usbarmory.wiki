@@ -2,12 +2,6 @@
 
 It is often useful to have a test environment independent of hardware. This environment is based on a Versatile Express board with a Cortex-A9 cpu; this hardware was chosen for [[Trustzone]] support in QEMU-tz which requires either and A9 or A15, and Versatile Express with A9 support in [[uBoot]]. This should provide a low risk way to test [[Secure Boot]], for example.
 
-# Procedure
-* Build [[QEMU-uBoot]]
-* Build [[QEMU-Kernel]]
-* Build [[QEMU-TrustZone]]
-* 
-
 ## QEMU-Trustzone
 
 QEMU-Trustzone is Linaro's patch of QEMU with [[TrustZone]] support.
@@ -26,8 +20,47 @@ To test the new qemu with trustzone (not sure if this works yet)
     $ ~/bin/qemu-system-arm-trustzone -bios $PATH_TO_IMAGE/image -M vexpress-a9 -cpu cortex-a9 -m 1024 -append 'console=ttyAMA0,38400n8' -serial stdio
 
 ## QEMU-uBoot
+
+    $ make vexpress_ca9x4_config
+    $ vi include/configs/vexpress_common.h  # add CONFIG_RSA, CONFIG_FIT_SIGNATURE, CONFIG_CMD_EXT2 
+    $ make oldconfig  # or menuconfig
+    $ env CROSS_COMPILE=arm-linux-gnueabihf- make -j4
+    $ D=/tmp/linux-trustzone/boot
+    $ mkdir -p $D
+    $ cp u-boot* $D
+    $ mv $D/u-boot $D/u-boot.elf
+
+Once the [[QEMU MicroSD]] has been prepared, it can be booted with the command below. There is still some work to be done to get the emulator to boot from SD like a real usbarmory, and for uboot to interact with sdcard for environment storage.
+
+    $ qemu-system-arm-trustzone -M vexpress-a9 -m 1024M -no-reboot -net user -net nic,model=lan9118 -nographic -drive format=raw,media=disk,if=sd,file=usbarmory_rootfs.img,index=0 -kernel linux-trustzone/boot/u-boot
+
+The following [[uBoot]] commands are required for the previous qemu command to work
+
+    setenv loadaddr 0x60008000
+    setenv fdt_addr 0x67f00000
+    setenv bootargs "root=/dev/mmcblk0p2 rw verbose console=ttyAMA0 mem=1024M panic=5 vmalloc=256M"
+    fatload mmc 0:1 ${fdt_addr} vexpress-v2p-ca9.dtb
+    fatload mmc 0:1 ${loadaddr} zimage
+    bootz ${loadaddr} - ${fdt_addr}
+
 ## QEMU-Kernel
+
+    $ wget https://www.kernel.org/pub/linux/kernel/v3.x/testing/linux-3.19-rc2.tar.xz
+    $ tar xf linux-3.19-rc2.tar.xz
+    $ export ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf-
+    $ make vexpress_defconfig
+    # add "console=ttyAMA0,115200 panic=5" to kernel args, Block Layer > Large Files
+    $ make menuconfig
+    $ make -j4 zImage uImage LOADADDR=0x60008000 dtbs modules
+    $ mkdir -p /tmp/linux-trustzone/boot
+    $ cp arch/arm/boot/{,z,u}Image arch/arm/boot/dts/vexpress*ca9*dtb /tmp/linux-trustzone/boot/
+    $ make modules_install INSTALL_MOD_PATH=/tmp/linux-trustzone
+
 ## QEMU-Storage
+## Run it!
+    $
+	~/bin/qemu-system-arm-trustzone -M vexpress-a9 -m 1024M -no-reboot -net user -net nic,model=lan9118 -nographic -sandbox enable=on -drive format=raw,if=pflash,file=pflash.img -drive format=raw,if=sd,file=usbarmory_rootfs.img 
+
 
 # References
 * http://elinux.org/Virtual_Development_Board
