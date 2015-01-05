@@ -25,6 +25,9 @@ It is often useful to have a test environment independent of hardware. This envi
     $ mkdir -p $D
     $ cp u-boot* $D
     $ mv $D/u-boot $D/u-boot.elf
+    $ env ARCH=arm make env
+    $ cp tools/env/fw_printenv ~/bin/fw_printenv
+    $ ln ~/bin/fw_printenv ~/bin/fw_setenv 
 
 #  Prepare Disk Images
 
