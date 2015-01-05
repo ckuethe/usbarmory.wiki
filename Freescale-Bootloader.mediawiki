@@ -79,7 +79,7 @@ Make udev create a nice device node
 # udevadm control --reload-rules
 ```
 
-Download and compile [[imx_usb_loader|https://github.com/boundarydevices/imx_usb_loader]], connect your SerialConsole, then inject [[uBoot]]. If all goes well, the uBoot prompt will appear on the [[Serial Console]]
+Download and compile [[imx_usb_loader|https://github.com/boundarydevices/imx_usb_loader]], connect your [[Serial Console]], then inject [[uBoot]]. If all goes well, the uBoot prompt will appear.
 
 ```
 # ./imx_usb ../uboot/u-boot.imx 
