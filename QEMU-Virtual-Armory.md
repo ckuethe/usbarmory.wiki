@@ -74,6 +74,6 @@ Once in [[uBoot]] commands are required for QEMU to be able to load and boot the
     setenv loadaddr 0x60008000
     setenv fdt_addr 0x67f00000
     setenv bootargs "root=/dev/mmcblk0p1 rw verbose console=ttyAMA0 mem=1024M panic=5 vmalloc=256M"
-    fatload mmc 0:1 ${fdt_addr} /boot/vexpress-v2p-ca9.dtb
-    fatload mmc 0:1 ${loadaddr} /boot/zImage
+    ext2load mmc 0:1 ${fdt_addr} /boot/vexpress-v2p-ca9.dtb
+    ext2load mmc 0:1 ${loadaddr} /boot/zImage
     bootz ${loadaddr} - ${fdt_addr}
