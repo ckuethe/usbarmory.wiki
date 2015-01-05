@@ -50,27 +50,27 @@ Also have a look at [[Debian Package Management]] and consider installing `mtd-u
 
 # Compile QEMU-Trustzone
 
-QEMU-Trustzone is Linaro's patch of QEMU with [[TrustZone]] support.
+QEMU as of [[4902192432|https://github.com/qemu/qemu/commit/490219243208a0fa8abb2290509f31654c888954]] now has [[TrustZone]] support, contributed by Linaro
 
-    $ git clone git://git.linaro.org/people/greg.bellows/qemu.git --branch qemutz qemutz-git
-    $ cd qemutz-git
+    $ git clone https://github.com/qemu/qemu.git
+    $ cd qemu
     $ ./configure --target-list=arm-softmmu --enable-seccomp --extra-ldflags="-fPIC" --extra-cflags="-fPIC"
     $ make -j4
     $ cp arm-softmmu/qemu-system-arm ~/bin/qemu-system-arm-trustzone
 
 To test the new qemu binary without using trustzone
 
-    $ ~/bin/qemu-system-arm-trustzone -M vexpress-a9 -m 1024M -serial stdio -kernel /tmp/linux-trustzone/boot/zImage -dtb /tmp/linux-trustzone/boot/vexpress-v2p-ca9.dtb -append 'console=ttyAMA0,38400n8 panic=5'
+    $ ~/bin/qemu-system-arm-trustzone -machine vexpress-a9,secure=off -nographic -kernel /tmp/linux-trustzone/boot/zImage -dtb /tmp/linux-trustzone/boot/vexpress-v2p-ca9.dtb -append 'console=ttyAMA0 panic=5'
 
 To test the new qemu with trustzone (_not sure how to tell if this works yet, maybe there exists a Genode build for vexpress?_)
 
-    $ ~/bin/qemu-system-arm-trustzone -M vexpress-a9 -m 1024M -serial stdio -bios $PATH_TO_IMAGE/image -append 'console=ttyAMA0,38400n8'
+    $ ~/bin/qemu-system-arm-trustzone -machine vexpress-a9,secure=on -nographic -bios $PATH_TO_IMAGE/image
 
 ## Run it!
 
 Once the storage has been prepared, it can be booted with the command below. There is still some work to be done to get the emulator to boot from SD like a real usbarmory.
 
-    $ qemu-system-arm-trustzone -M vexpress-a9 -m 1024M -no-reboot -net user -net nic,model=lan9118 -nographic -drive format=raw,media=disk,if=sd,file=usbarmory_rootfs.img,index=0 # -kernel linux-trustzone/boot/u-boot
+    $ qemu-system-arm-trustzone -machine vexpress-a9,secure=on -no-reboot -net user -net nic,model=lan9118 -nographic -drive format=raw,media=disk,if=sd,file=usbarmory_rootfs.img,index=0 -kernel linux-trustzone/boot/u-boot
 
 Once in [[uBoot]] commands are required for QEMU to be able to load and boot the kernel
 
