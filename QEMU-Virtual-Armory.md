@@ -68,7 +68,7 @@ To test the new qemu with trustzone (_not sure how to tell if this works yet, ma
 
 ## Run it!
 
-Once the storage has been prepared, it can be booted with the command below. There is still some work to be done to get the emulator to boot from SD like a real usbarmory, and for uboot to interact with sdcard for environment storage.
+Once the storage has been prepared, it can be booted with the command below. There is still some work to be done to get the emulator to boot from SD like a real usbarmory.
 
     $ qemu-system-arm-trustzone -M vexpress-a9 -m 1024M -no-reboot -net user -net nic,model=lan9118 -nographic -drive format=raw,media=disk,if=sd,file=usbarmory_rootfs.img,index=0 # -kernel linux-trustzone/boot/u-boot
 
@@ -76,7 +76,12 @@ Once in [[uBoot]] commands are required for QEMU to be able to load and boot the
 
     setenv loadaddr 0x60008000
     setenv fdt_addr 0x67f00000
-    setenv bootargs "root=/dev/mmcblk0p1 rw verbose console=ttyAMA0 mem=1024M panic=5 vmalloc=256M"
+    setenv bootargs "root=/dev/mmcblk0p1 rw verbose console=ttyAMA0 panic=5 vmalloc=256M"
     ext2load mmc 0:1 ${fdt_addr} /boot/vexpress-v2p-ca9.dtb
     ext2load mmc 0:1 ${loadaddr} /boot/zImage
     bootz ${loadaddr} - ${fdt_addr}
+
+uBoot has trouble interacting with the flash device presented by QEMU. Once Linux has booted, the `fw_setenv` too can be used to manipulate the NVRAM. The following configuration is required:
+
+    #device         offset          envsize         sectorsize      numsects
+    /dev/mtd0       0x3f80000       0x0040000       0x0080000       1
