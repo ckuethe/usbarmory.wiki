@@ -9,6 +9,7 @@
 * [[https://community.freescale.com/thread/264827]]
 * [[https://github.com/ckuethe/uboot-denx/tree/master/doc/uImage.FIT]]
 * [[https://github.com/ckuethe/uboot-denx/blob/master/doc/README.mxc_hab]]
+* [[https://github.com/ckuethe/uboot-denx/blob/master/doc/README.odroid]]
 * [[http://www.edlangley.co.uk/blog/2014/06/rescuing-bricked-secure-mode-i.mx6/]]
 * [[http://events.linuxfoundation.org/sites/events/files/slides/elce-2014.pdf]]
 * [[http://www.denx.de/wiki/pub/U-Boot/MiniSummitELCE2013/U-Boot_verified_RSA_boot_flow_on_arm_target.pdf]]
