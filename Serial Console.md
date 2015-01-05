@@ -36,9 +36,8 @@ picocom -b 115200 -p n -d 8 /dev/ttyACM0
 Using a Bus Pirate
 ==================
 
-<<<
-The Bus Pirate is an open source hacker multi-tool that talks to electronic stuff. It's got a bunch of features an intrepid hacker might need to prototype their next project.
-<<< http://dangerousprototypes.com/docs/Bus_Pirate
+> The Bus Pirate is an open source hacker multi-tool that talks to electronic stuff. It's got a bunch of features an intrepid hacker might need to prototype their next project.
+([[http://dangerousprototypes.com/docs/Bus_Pirate]])
 
 The [[SparkFun version|https://www.sparkfun.com/products/9544]] has a [[non-standard|https://antibore.wordpress.com/2011/06/22/quick-reference-for-sparkfun-bus-pirate-cable/]] [[pin-out|http://dangerousprototypes.com/docs/Bus_Pirate#Various_probe_cable_pinouts]]. Connect to the Bus Pirate with
 
@@ -76,10 +75,11 @@ N/C           | N/C       |        |
 ```
 Configure with
 
-*m (mode)
-*3 (uart)
-*9 (115200)
-*1 (8N)
-*1 (8N1)
-*1 (Idle 1)
-*2 (Normal)
+* m (mode)
+* 3 (uart)
+* 9 (115200)
+* 1 (8N)
+* 1 (8N1)
+* 1 (Idle 1)
+* 2 (Normal)
+* (1)
