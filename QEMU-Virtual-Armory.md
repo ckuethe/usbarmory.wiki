@@ -81,7 +81,7 @@ Once in [[uBoot]] commands are required for QEMU to be able to load and boot the
     ext2load mmc 0:1 ${loadaddr} /boot/zImage
     bootz ${loadaddr} - ${fdt_addr}
 
-uBoot has trouble interacting with the flash device presented by QEMU. Once Linux has booted, the `fw_setenv` too can be used to manipulate the NVRAM. The following configuration is required:
+uBoot has trouble interacting with the flash device presented by QEMU. Once Linux has booted, the `fw_setenv` tool can be used to manipulate the NVRAM. The following configuration is required:
 
-    #device         offset          envsize         sectorsize      numsects
-    /dev/mtd0       0x3f80000       0x0040000       0x0080000       1
+    #device         offset          envsize       sectorsize
+    /dev/mtd0       0x40000       0x40000       0x80000
