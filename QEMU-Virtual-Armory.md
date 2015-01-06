@@ -79,9 +79,10 @@ Once in [[uBoot]] commands are required for QEMU to be able to load and boot the
     setenv loadaddr 0x60008000
     setenv fdt_addr 0x67f00000
     setenv bootargs "root=/dev/mmcblk0p1 rw verbose console=ttyAMA0 panic=5 vmalloc=256M"
-    ext2load mmc 0:1 ${fdt_addr} /boot/vexpress-v2p-ca9.dtb
-    ext2load mmc 0:1 ${loadaddr} /boot/zImage
-    bootz ${loadaddr} - ${fdt_addr}
+    setenv bootdisk "ext2load mmc 0:1 ${fdt_addr} /boot/vexpress-v2p-ca9.dtb; ext2load mmc 0:1 ${loadaddr} /boot/zImage ; bootz ${loadaddr} - ${fdt_addr};"
+    env save
+    
+    run bootdisk
 
 uBoot has trouble interacting with the flash device presented by QEMU. Once Linux has booted, the `fw_setenv` tool can be used to manipulate the NVRAM. The following configuration is required:
 
