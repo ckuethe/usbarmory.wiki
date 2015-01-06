@@ -18,7 +18,9 @@ It is often useful to have a test environment independent of hardware. This envi
 # Compile uBoot
 
     $ make vexpress_ca9x4_config
-    $ vi include/configs/vexpress_common.h  # add CONFIG_RSA, CONFIG_FIT_SIGNATURE, CONFIG_CMD_EXT2 
+    $ vi include/configs/vexpress_common.h
+        # add CONFIG_RSA, CONFIG_FIT_SIGNATURE, CONFIG_CMD_EXT2
+        # change CONFIG_SYS_MAX_FLASH_SECT=131, FLASH_MAX_SECTOR_SIZE=0x00080000 
     $ make oldconfig  # or menuconfig
     $ env CROSS_COMPILE=arm-linux-gnueabihf- make -j4
     $ D=/tmp/linux-trustzone/boot
