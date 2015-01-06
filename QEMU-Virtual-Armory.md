@@ -68,7 +68,7 @@ To test the new qemu with trustzone (_not sure how to tell if this works yet, ma
 
 Once the storage has been prepared, it can be booted with the command below. The vexpress model will not boot from a disk image.
 
-    $ qemu-system-arm-trustzone -machine vexpress-a9,secure=on -no-reboot -net user -net nic,model=lan9118 -nographic -drive format=raw,media=disk,if=sd,file=usbarmory_rootfs.img,index=0 -kernel linux-trustzone/boot/u-boot
+    $ qemu-system-arm-trustzone -machine vexpress-a9,secure=on -sandbox enable=on -no-reboot -net user -net nic,model=lan9118 -nographic -drive format=raw,media=disk,if=sd,file=usbarmory_rootfs.img,index=0 -kernel linux-trustzone/boot/u-boot
 
 Once in [[uBoot]] commands are required for QEMU to be able to load and boot the kernel
 
