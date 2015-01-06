@@ -1,6 +1,6 @@
 # Introduction
 
-It is often useful to have a test environment independent of hardware. This environment is based on a Versatile Express board with a Cortex-A9 cpu; this hardware was chosen for [[Trustzone]] support in QEMU-tz which requires either and A9 or A15, and Versatile Express with A9 support in [[uBoot]]. This should provide a low risk way to test [[Secure Boot]], for example. (Trustzone might not actually work according to [[this...|https://wiki.linaro.org/PeterMaydell/QemuVersatileExpress]])
+It is often useful to have a test environment independent of hardware. This environment is based on a Versatile Express board with a Cortex-A9 cpu; this hardware was chosen for [[Trustzone]] support in QEMU-tz which requires either and A9 or A15, and Versatile Express with A9 support in [[uBoot]]. This should provide a low risk way to test [[Secure Boot]], for example. (Trustzone support doesn't yet work according to [[this.|https://wiki.linaro.org/PeterMaydell/QemuVersatileExpress]])
 
 # Compile Kernel
 
