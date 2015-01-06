@@ -1,4 +1,4 @@
-A UsbArmory with no bootable MicroSD will identify as "SE Blank Rita". You can then use the FreescaleBootloader to inject [[uBoot]] (or other executable code) into memory.
+A UsbArmory with no bootable MicroSD will identify as "SE Blank Rita". You can then use the bootloader to inject [[uBoot]] (or other executable code) into memory.
 
 ```
 # lsusb -d 15a2:004e -v
