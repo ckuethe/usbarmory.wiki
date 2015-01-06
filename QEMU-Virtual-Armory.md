@@ -33,8 +33,6 @@ It is often useful to have a test environment independent of hardware. This envi
 
 Disabling huge file support on the file system is necessary unless the kernel has been built with `CONFIG_LBDAF`, which is not the default for the Versatile Express.
 
-Also have a look at [[Debian Package Management]] and consider installing `mtd-utils` `uboot-envtools` `dosfstools` into the image.
-
     $ truncate --size 1G Q_sbarmory.img
     $ L=$(losetup --find --show Q_sbarmory.img) # assuming this returns "/dev/loop0"
     $ parted $L --script mklabel msdos
