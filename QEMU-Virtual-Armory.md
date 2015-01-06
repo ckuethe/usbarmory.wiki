@@ -20,16 +20,14 @@ It is often useful to have a test environment independent of hardware. This envi
     $ make vexpress_ca9x4_config
     $ vi include/configs/vexpress_common.h
         # add CONFIG_RSA, CONFIG_FIT_SIGNATURE, CONFIG_CMD_EXT2
-        # change CONFIG_SYS_MAX_FLASH_SECT=131, FLASH_MAX_SECTOR_SIZE=0x00080000 
+        # change the environment config to point to MMC 
     $ make oldconfig  # or menuconfig
     $ env CROSS_COMPILE=arm-linux-gnueabihf- make -j4
     $ D=/tmp/linux-trustzone/boot
     $ mkdir -p $D
     $ cp u-boot* $D
     $ mv $D/u-boot $D/u-boot.elf
-    $ env ARCH=arm make env
-    $ cp tools/env/fw_printenv ~/bin/fw_printenv
-    $ ln ~/bin/fw_printenv ~/bin/fw_setenv 
+    $ env CROSS_COMPILE=arm-linux-gnueabihf- make env
 
 #  Prepare Disk Images
 
@@ -37,8 +35,6 @@ Disabling huge file support on the file system is necessary unless the kernel ha
 
 Also have a look at [[Debian Package Management]] and consider installing `mtd-utils` `uboot-envtools` `dosfstools` into the image.
 
-    $ cp /tmp/linux-trustzone/boot/uboot.bin pflash.img
-    $ truncate --size 128M pflash.img
     $ truncate --size 1G Q_sbarmory.img
     $ L=$(losetup --find --show Q_sbarmory.img) # assuming this returns "/dev/loop0"
     $ parted $L --script mklabel msdos
@@ -47,6 +43,8 @@ Also have a look at [[Debian Package Management]] and consider installing `mtd-u
     $ mount /dev/loop0p1 /mnt
     $ qemu-debootstrap --arch=armhf wheezy /mnt https://mirrors.kernel.org/debian/
     $ rsync -rv /tmp/linux-trustzone/ /mnt
+    $ cp $UBOOTDIR/tools/env/fw_printenv /mnt/sbin
+    $ ln -fs fw_printenv /mnt/sbin/fw_setenv
     $ chroot /mnt # do stuff like configuring software sources, setting hostname and root password
     $ umount /mnt
 
@@ -86,5 +84,5 @@ Once in [[uBoot]] commands are required for QEMU to be able to load and boot the
 
 uBoot has trouble interacting with the flash device presented by QEMU. Once Linux has booted, the `fw_setenv` tool can be used to manipulate the NVRAM. The following configuration is required:
 
-    #device         offset          envsize       sectorsize
-    /dev/mtd0       0x40000       0x40000       0x80000
+    #device      offset   envsize  sectorsize
+    /dev/mmcblk0 0xfc000  0x4000   0x4000
