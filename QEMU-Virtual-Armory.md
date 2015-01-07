@@ -60,7 +60,7 @@ To test the new qemu binary without using trustzone
 
     $ ~/bin/qemu-system-arm-trustzone -machine vexpress-a9 -nographic -kernel /tmp/linux-trustzone/boot/zImage -dtb /tmp/linux-trustzone/boot/vexpress-v2p-ca9.dtb -append 'console=ttyAMA0 panic=5'
 
-To test the new qemu with trustzone (_not sure how to tell if this works yet, maybe there exists a Genode build for vexpress?_)
+To test the new qemu with trustzone ([[Genode|http://genode.org/documentation/platforms/hw]] is supported on vexpress_ca9x4)
 
     $ ~/bin/qemu-system-arm-trustzone -machine vexpress-a9,secure=on -nographic -bios $PATH_TO_IMAGE/image
 
