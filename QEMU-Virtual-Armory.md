@@ -1,6 +1,6 @@
 # Introduction
 
-It is often useful to have a test environment independent of hardware. This environment is based on a Versatile Express board with a Cortex-A9 cpu; this hardware was chosen for [[Trustzone]] support in QEMU-tz which requires either and A9 or A15, and Versatile Express with A9 support in [[uBoot]]. This should provide a low risk way to test [[Secure Boot]], for example. (Trustzone support doesn't yet work according to [[this.|https://wiki.linaro.org/PeterMaydell/QemuVersatileExpress]])
+It is often useful to have a test environment independent of hardware. This environment is based on a Versatile Express board with a Cortex-A9 cpu; this hardware was chosen for [[Trustzone]] support in QEMU-tz which requires either and A9 or A15, and Versatile Express with A9 support in [[uBoot]]. This should provide a low risk way to test [[Secure Boot]], for example. (Trustzone support seems to be newmight yet work according to [[this.|https://wiki.linaro.org/PeterMaydell/QemuVersatileExpress]])
 
 # Compile Kernel
 
@@ -8,7 +8,9 @@ It is often useful to have a test environment independent of hardware. This envi
     $ tar xf linux-3.19-rc2.tar.xz
     $ export ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf-
     $ make vexpress_defconfig
-    # add "console=ttyAMA0,115200 panic=5" to kernel args, Block Layer > Large Files
+        # add "console=ttyAMA0,115200 panic=5" to kernel args
+        # enable Block Layer > Large Files
+        # enable dm-verity
     $ make menuconfig
     $ make -j4 zImage dtbs modules
     $ mkdir -p /tmp/linux-trustzone/boot
@@ -20,8 +22,10 @@ It is often useful to have a test environment independent of hardware. This envi
     $ make vexpress_ca9x4_config
     $ vi include/configs/vexpress_common.h
         # add CONFIG_RSA, CONFIG_FIT_SIGNATURE, CONFIG_CMD_EXT2
-        # change the environment config to point to MMC 
-    $ make oldconfig  # or menuconfig
+        # change the environment config to point to MMC
+        # maybe disable environment manipulation?
+        # maybe change TEXT_BASE to allow loading by "qemu -bios"?
+    $ make oldconfig # or menuconfig
     $ env CROSS_COMPILE=arm-linux-gnueabihf- make -j4
     $ D=/tmp/linux-trustzone/boot
     $ mkdir -p $D
