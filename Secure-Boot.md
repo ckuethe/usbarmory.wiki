@@ -44,9 +44,10 @@
 * user - only signs kernel images that use dm-verity
 * user - builds and signs approved rootfs image
 * user - only signs trusted userland binaries
-* HABv4 - checks that bootloader is signed by trusted key
-* HABv4 - has encrypted boot?
-* Trustzone - provides virtualized encrypted microsd to all other layers?
+* processor/HABv4 - checks that bootloader is signed by trusted key
+* processor/HABv4 - encrypted boot?
+* processor/Trustzone - provides virtualized encrypted microsd to all other layers?
+* processor/SAHARAv4 - worth it to use hardware supported ciphers/hashes?
 * bootloader - uses verified boot, only a properly signed image will be booted
 * bootloader - prevents runtime configuration changes somehow?
 * bootloader - does not read environment from untrusted disk?
