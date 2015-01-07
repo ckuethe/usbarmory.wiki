@@ -27,6 +27,8 @@
   * [[http://lwn.net/Articles/532778/]]
   * [[http://www.jukie.net/~bart/elfpgp/]]
   * [[http://blog.codenoise.com/signelf-digitally-signing-elf-binaries]]
+* Failure modes
+  * [[http://blog.azimuthsecurity.com/2013/04/unlocking-motorola-bootloader.html]]
 
 ## Ideas
 * get a working system with CONFIG_FIT_SIGNATURE in uboot. `make sandbox_config`
