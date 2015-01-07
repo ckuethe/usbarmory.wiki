@@ -1,6 +1,6 @@
 # Introduction
 
-It is often useful to have a test environment independent of hardware. This environment is based on a Versatile Express board with a Cortex-A9 cpu; this hardware was chosen for [[Trustzone]] support in QEMU-tz which requires either and A9 or A15, and Versatile Express with A9 support in [[uBoot]]. This should provide a low risk way to test [[Secure Boot]], for example. (Trustzone support seems to be new and a working configuration has not yet been developed)
+It is often useful to have a test environment independent of hardware. This environment is based on a Versatile Express board with a Cortex-A9 cpu; this hardware was chosen for [[Trustzone]] support in QEMU-tz which requires either and A9 or A15, and Versatile Express with A9 support in [[uBoot]]. This should provide a low risk way to test [[Secure Boot]], for example. (Trustzone support seems to be new and a working example configuration has not yet been developed)
 
 # Compile Kernel
 
@@ -18,15 +18,17 @@ It is often useful to have a test environment independent of hardware. This envi
     $ make modules_install INSTALL_MOD_PATH=/tmp/linux-trustzone
 
 # Compile uBoot
-
+[[Coreboot|http://pietrushnic.github.io/blog/2014/08/07/debugging-coreboot-for-qemu-armv7-vexpress-a9-emulated-mainboard/]] has some advice on how to build a bios
     $ make vexpress_ca9x4_config
     $ vi include/configs/vexpress_common.h
         # add CONFIG_RSA, CONFIG_FIT_SIGNATURE, CONFIG_CMD_EXT2
         # change the environment config to point to MMC
+        # fix compiled-in config
         # maybe disable environment manipulation?
-        # maybe change TEXT_BASE to allow loading by "qemu -bios"?
+        # maybe change TEXT_BASE, or use mkimage to allow loading by "qemu -bios"?
     $ make oldconfig # or menuconfig
     $ env CROSS_COMPILE=arm-linux-gnueabihf- make -j4
+    $ tools/mkimage -A arm -a 0x4000000 -n "uBoot_BIOS" -d u-boot.bin u-boot.rom
     $ D=/tmp/linux-trustzone/boot
     $ mkdir -p $D
     $ cp u-boot* $D
@@ -52,7 +54,7 @@ Disabling huge file support on the file system is necessary unless the kernel ha
 
 # Compile QEMU-Trustzone
 
-QEMU as of [[4902192432|https://github.com/qemu/qemu/commit/490219243208a0fa8abb2290509f31654c888954]] now has [[TrustZone]] support, contributed by Linaro
+[[TrustZone]] support, contributed by Linaro, is starting to appear QEMU as of [[49021924|https://github.com/qemu/qemu/commit/490219243208a0fa8abb2290509f31654c888954]]. 
 
     $ git clone https://github.com/qemu/qemu.git
     $ cd qemu
@@ -62,15 +64,15 @@ QEMU as of [[4902192432|https://github.com/qemu/qemu/commit/490219243208a0fa8abb
 
 To test the new qemu binary without using trustzone
 
-    $ ~/bin/qemu-system-arm-trustzone -machine vexpress-a9 -nographic -kernel /tmp/linux-trustzone/boot/zImage -dtb /tmp/linux-trustzone/boot/vexpress-v2p-ca9.dtb -append 'console=ttyAMA0 panic=5'
+    $ ~/bin/qemu-system-arm-trustzone -machine vexpress-a9,secure=on -nographic -kernel /tmp/linux-trustzone/boot/zImage -dtb /tmp/linux-trustzone/boot/vexpress-v2p-ca9.dtb -append 'console=ttyAMA0 panic=5'
 
 To test the new qemu with trustzone ([[Genode|http://genode.org/documentation/platforms/hw]] is supported on vexpress_ca9x4)
 
-    $ ~/bin/qemu-system-arm-trustzone -machine vexpress-a9,secure=on -nographic -bios $PATH_TO_IMAGE/image
+    $ ~/bin/qemu-system-arm-trustzone -machine vexpress-a9,secure=on -nographic -bios u-boot.rom
 
 ## Run it!
 
-Once the storage has been prepared, it can be booted with the command below. The vexpress model will not boot from a disk image.
+Once the storage has been prepared, it can be booted with the command below. The vexpress model will not load boot code from a disk image (but this might not be an issue once I figure out how to convert uboot into a bios image).
 
     $ qemu-system-arm-trustzone -machine vexpress-a9,secure=on -sandbox enable=on -no-reboot -net user -net nic,model=lan9118 -nographic -drive format=raw,media=disk,if=sd,file=usbarmory_rootfs.img,index=0 -kernel linux-trustzone/boot/u-boot
 
