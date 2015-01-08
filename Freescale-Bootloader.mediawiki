@@ -118,9 +118,10 @@ loading binary file(../uboot/u-boot.imx) to 777ff400, skip=0, fsize=3ac00 type=a
 HAB security state: development mode (0x88888888)
 ```
 
-*https://github.com/boundarydevices/imx_usb_loader
-*https://community.freescale.com/docs/DOC-1639
-*http://atose.org/?page_id=205
-*http://www.mobileread.com/forums/archive/index.php/t-162643.html
-*http://wiki.mobileread.com/wiki/Kindle_Touch_Hacking#Boot_over_USB_HID_serial_.2F_USB_downloader_mode
-*http://lists.infradead.org/pipermail/barebox/2013-May/014805.html
+* [[https://github.com/boundarydevices/imx_usb_loader]]
+* [[https://community.freescale.com/docs/DOC-1639]]
+* [[http://atose.org/?page_id=205]]
+* [[http://www.mobileread.com/forums/archive/index.php/t-162643.html]]
+* [[http://wiki.mobileread.com/wiki/Kindle_Touch_Hacking|http://wiki.mobileread.com/wiki/Kindle_Touch_Hacking#Boot_over_USB_HID_serial_.2F_USB_downloader_mode]]
+* [[http://lists.infradead.org/pipermail/barebox/2013-May/014805.html]]
+* [[http://bunniefoo.com/novena/IMX6DQ6SDLSRM_security.pdf]] (describes the bootloader protocol)
