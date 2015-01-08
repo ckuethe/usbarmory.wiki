@@ -1,6 +1,6 @@
-(WORK IN PROGRESS)
+## WORK IN PROGRESS
 
-Bringing up a fresh USB armory should require nothing more than the USB Armory itself, and an SD card. Here's how to do that.
+Bringing up a fresh USB armory should require nothing more than the USB Armory itself, and an SD card. Here's one attempt to do that.
 
 * Insulate the top of the microsd holder or the back of the board with tape; this is to prevent unwanted contact when opening the holder after the device is powered on
 ![](https://raw.githubusercontent.com/ckuethe/usbarmory/master/images/epoxy.jpg)
@@ -100,3 +100,14 @@ Bus Width: 4-bit
 Wrong Image Format for bootm command
 ERROR: can't get kernel image!
 ```
+
+### Future work
+* uboot usb gadgets
+  * usbtty
+  * mass storage
+  * ethernet
+* installer uboot
+  * fastboot
+  * mass storage
+  * tftp over usbnet
+* lockdown script (sign kernel, uboot, program keys into OTP, switch to verified boot)
