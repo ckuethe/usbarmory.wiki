@@ -1,6 +1,6 @@
 # Introduction
 
-It is often useful to have a test environment independent of hardware. This environment is based on a Versatile Express board with a Cortex-A9 cpu; this hardware was chosen for [[Trustzone]] support in QEMU-tz which requires either and A9 or A15, and Versatile Express with A9 support in [[uBoot]]. This should provide a low risk way to test [[Secure Boot]], for example. (Trustzone support seems to be new and a working example configuration has not yet been developed)
+It is often useful to have a test environment independent of hardware. This environment is based on a Versatile Express board with a Cortex-A9 cpu; this hardware was chosen for [[Trustzone]] support in QEMU-tz which requires either and A9 or A15, and Versatile Express with A9 support in [[uBoot]]. This should provide a low risk way to test [[Secure Boot]], for example. (Trustzone, EL3, etc. support seems to be new and a working example configuration has not yet been developed)
 
 # Compile Kernel
 
@@ -54,7 +54,7 @@ Disabling huge file support on the file system is necessary unless the kernel ha
 
 # Compile QEMU-Trustzone
 
-[[TrustZone]] support, contributed by Linaro, is starting to appear QEMU as of [[49021924|https://github.com/qemu/qemu/commit/490219243208a0fa8abb2290509f31654c888954]]. 
+[[TrustZone]] is supported by QEMU's vexpress_ca9x4 model as of [[c0ccb02d|https://github.com/qemu/qemu/commit/c0ccb02db46c72b4b0fa8a475a6890c1e28064f0]]. 
 
     $ git clone https://github.com/qemu/qemu.git
     $ cd qemu
