@@ -18,7 +18,8 @@ It is often useful to have a test environment independent of hardware. This envi
     $ make modules_install INSTALL_MOD_PATH=/tmp/linux-trustzone
 
 # Compile uBoot
-[[Coreboot|http://pietrushnic.github.io/blog/2014/08/07/debugging-coreboot-for-qemu-armv7-vexpress-a9-emulated-mainboard/]] has some advice on how to build a bios
+[[Coreboot|http://pietrushnic.github.io/blog/2014/08/07/debugging-coreboot-for-qemu-armv7-vexpress-a9-emulated-mainboard/]] has some discussion about building a bios image for qemu.
+
     $ make vexpress_ca9x4_config
     $ vi include/configs/vexpress_common.h
         # add CONFIG_RSA, CONFIG_FIT_SIGNATURE, CONFIG_CMD_EXT2
