@@ -21,3 +21,5 @@
 * [[https://github.com/ARM-software/arm-trusted-firmware]]
 * [[https://github.com/genodelabs/genode/search?q=trustzone]]
 * [[https://www.blackhat.com/docs/us-14/materials/us-14-Rosenberg-Reflections-on-Trusting-TrustZone.pdf]]
+* [[http://people.linaro.org/linaro-connect/lcu13/presentations/Trusted%20Firmware%20Deep%20Dive%20v1.0.pdf]]
+* [[http://www.slideshare.net/linaroorg/arm-trusted-firmareforarmv8alcu13]]
