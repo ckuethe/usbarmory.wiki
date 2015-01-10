@@ -22,6 +22,10 @@
   * <https://code.google.com/p/cryptsetup/wiki/DMVerity>
   * <https://www.kernel.org/doc/Documentation/device-mapper/verity.txt>
   * <http://nelenkov.blogspot.com/2014/05/using-kitkat-verified-boot.html?m=1>
+  * <http://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/tree/Documentation/device-mapper/verity.txt>
+  * <http://askubuntu.com/questions/109413/how-do-i-use-overlayfs>
+  * <https://github.com/torvalds/linux/commit/e9be9d5e76e34872f0c37d72e25bc27fe9e2c54c>
+  * <http://www.chromium.org/chromium-os/chromiumos-design-docs>
 * Linux Binary Signing
   * [[http://www.phoronix.com/scan.php?page=news_item&px=MTI3NTY]]
   * [[http://lwn.net/Articles/532778/]]
