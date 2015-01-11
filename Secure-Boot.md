@@ -26,6 +26,7 @@
   * <http://askubuntu.com/questions/109413/how-do-i-use-overlayfs>
   * <https://github.com/torvalds/linux/commit/e9be9d5e76e34872f0c37d72e25bc27fe9e2c54c>
   * <http://www.chromium.org/chromium-os/chromiumos-design-docs>
+  * <http://comments.gmane.org/gmane.linux.kernel.device-mapper.dm-crypt/7392>
 * Linux Binary Signing
   * [[http://www.phoronix.com/scan.php?page=news_item&px=MTI3NTY]]
   * [[http://lwn.net/Articles/532778/]]
