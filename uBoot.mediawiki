@@ -62,3 +62,5 @@ root@usbarmory:~# cat /etc/fw_env.config
 ```
 
 Note: NVRAM size and offset may change with future versions of u-Boot to allow for more features and a larger environment.
+
+TODO: figure out how to put immutable kernel args into a signed FDT blob...
