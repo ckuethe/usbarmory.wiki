@@ -63,4 +63,7 @@ root@usbarmory:~# cat /etc/fw_env.config
 
 Note: NVRAM size and offset may change with future versions of u-Boot to allow for more features and a larger environment.
 
-TODO: figure out how to put immutable kernel args into a signed FDT blob...
+TODO: figure out how to put immutable kernel args into a signed FDT blob... something about a "chosen" section?
+* http://www.denx.de/wiki/DULG/UBootCmdFDT
+* https://www.kernel.org/doc/Documentation/devicetree/usage-model.txt
+* http://xillybus.com/tutorials/device-tree-zynq-2
