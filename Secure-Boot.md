@@ -27,6 +27,7 @@
   * <https://github.com/torvalds/linux/commit/e9be9d5e76e34872f0c37d72e25bc27fe9e2c54c>
   * <http://www.chromium.org/chromium-os/chromiumos-design-docs>
   * <http://comments.gmane.org/gmane.linux.kernel.device-mapper.dm-crypt/7392>
+  * <https://github.com/mkdesu/liberte/blob/master/src/root/initrd/init>
   * <https://source.android.com/devices/tech/security/secureboot/index.html>
 * Linux Binary Signing
   * [[http://www.phoronix.com/scan.php?page=news_item&px=MTI3NTY]]
