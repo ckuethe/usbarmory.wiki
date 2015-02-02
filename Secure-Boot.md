@@ -80,3 +80,5 @@
     /dev      none           devtmpfs defaults
     /proc     none           procfs   defaults
     /sys      none           sysfs    defaults
+
+<http://wiki.openwrt.org/doc/techref/flash.layout>
