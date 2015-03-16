@@ -1,5 +1,14 @@
 You can skip this page if you're already familiar with debian package management.
 
+### Building a kernel
+Who knew that the linux kernel had a debian package target? Neat!
+```
+mkdir o_usbarmory
+wget https://raw.githubusercontent.com/inversepath/usbarmory/master/software/kernel_conf/usbarmory_linux-3.19.0.config -O o_usbarmory/.config
+make O=o_usbarmory ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- menuconfig
+make O=o_usbarmory ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- -j4 deb-pkg
+```
+
 ### Adding sources to Debian
 ```
 chroot /mnt # not necessary if you're doing this on the Armory itself
