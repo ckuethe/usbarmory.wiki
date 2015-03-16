@@ -1,4 +1,4 @@
-UsbArmory has a serial port at 115200 8N1 - no flow control - to interact with [[uBoot]] and the console. It is possible to connect with a Bus Pirate. Arduino-style "FTDI" cables will not work.
+UsbArmory has a serial port at 115200 8N1 - no flow control - to interact with [[uBoot]] and the console. Compatible interface such devices as the Bus Pirate, Arduino-style "FTDI" cables, and custom cables. I'm currently using a [[CP2102 breakout|http://www.amazon.com/gp/product/B009T2ZR6W/]] (which provides enough current to power the UsbArmory) and a set of [[test hooks|http://www.amazon.com/gp/product/B00GM82R7I/]] to avoid installing a set of header pins.
 
 The minimal set of [[pins to be connected|https://github.com/inversepath/usbarmory/wiki/GPIOs]] are:
 
