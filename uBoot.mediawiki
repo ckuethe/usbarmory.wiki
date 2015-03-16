@@ -1,4 +1,36 @@
-[[uBoot]] is the boot-loader used to do some initial hardware setup, load more executable code (ie. Linux), and transfer control to it. [[uBoot]] supports many different devices, and it is necessary to compile a binary for each board type in use. USB Armory [[patches have been posted|http://patchwork.ozlabs.org/patch/443008/]] to the u-boot mailing lists for review; to use uBoot under QEMU, compile for vexpress_ca9x4.
+[[uBoot]] is the boot-loader used to do some initial hardware setup, load more executable code (ie. Linux), and transfer control to it. [[uBoot]] supports many different devices, and it is necessary to compile a binary for each board type in use.  To use uBoot under QEMU (for experimentation) compile for vexpress_ca9x4.
+
+A patch to add USB Armory support has been posted to the [[u-boot mailing list|http://patchwork.ozlabs.org/patch/443008/]] for review; it applies and produces a working binary with [[a74ef40|https://github.com/u-boot/u-boot/commit/a74ef40a471d9d4bffb36a8c89744cf6fd631e6f]]
+
+```
+=> version
+U-Boot 2015.04-rc3-00209-ga74ef40-dirty (Mar 15 2015 - 22:04:22)
+arm-linux-gnueabihf-gcc (Ubuntu/Linaro 4.9.1-16ubuntu6) 4.9.1
+GNU ld (GNU Binutils for Ubuntu) 2.24.90.20141014
+=> reset
+resetting ...
+
+
+U-Boot 2015.04-rc3-00209-ga74ef40-dirty (Mar 15 2015 - 22:04:22)
+
+CPU:   Freescale i.MX53 rev2.1 at 800 MHz
+Reset cause: WDOG
+Board: Inverse Path USB armory MkI
+I2C:   ready
+DRAM:  512 MiB
+MMC:   FSL_SDHC: 0
+*** Warning - bad CRC, using default environment
+
+In:    serial
+Out:   serial
+Err:   serial
+CPU:   Freescale i.MX53 rev2.1 at 800 MHz
+Reset cause: unknown reset
+Net:   CPU Net Initialization Failed
+No ethernet found.
+Hit any key to stop autoboot:  0 
+
+```
 
 You may wish to keep multiple kernels on disk; in this example the `uname_r` environment variable is used to select the kernel to boot:
 ```
