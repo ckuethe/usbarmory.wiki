@@ -1,4 +1,4 @@
-[[uBoot]] is the boot-loader used to do some initial hardware setup, load more executable code (ie. Linux), and transfer control to it. [[uBoot]] supports many different devices, and it is necessary to compile a binary for each board type in use.  To use uBoot under QEMU (for experimentation) compile for vexpress_ca9x4.
+[[uBoot]] is the boot-loader used to do some initial hardware setup, load more executable code (ie. Linux), and transfer control to it. [[uBoot]] supports many different devices, and it is necessary to compile a binary for each board type in use.
 
 A patch to add USB Armory support has been posted to the [[u-boot mailing list|http://patchwork.ozlabs.org/patch/443008/]] for review; it applies and produces a working binary with [[a74ef40|https://github.com/u-boot/u-boot/commit/a74ef40a471d9d4bffb36a8c89744cf6fd631e6f]]
 
