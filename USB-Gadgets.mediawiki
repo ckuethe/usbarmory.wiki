@@ -66,8 +66,8 @@ ln -s functions/mass_storage.$N configs/c.$C/
 # this lists available UDC drivers
 ls /sys/class/udc > UDC
 
-ifconfig $N 6.0.0.1 netmask 255.255.255.252 up
-route add -net default gw 6.0.0.2
+ifconfig $N 10.0.0.1 netmask 255.255.255.252 up
+route add -net default gw 10.0.0.2
 ```
 
 ''On the Host''
