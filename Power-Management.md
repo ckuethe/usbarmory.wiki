@@ -1,3 +1,3 @@
 * cpu governors
-* overclocking?
-* hibernate/resume to disk?
+* over-/under-clocking?
+* hibernate/resume to disk? https://wiki.archlinux.org/index.php/Suspend_and_hibernate
