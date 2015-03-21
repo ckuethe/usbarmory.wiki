@@ -54,3 +54,5 @@ $ update-rc.d tor stop 80 0 1 2 3 4 5 6 .
 $ update-rc.d tor start 20 2 3 4 5 . stop 80 0 1 6 .
 $ update-rc.d tor start 20 2 3 4 . start 30 5 . stop 80 0 1 6 .
 ```
+
+http://www.tecmint.com/dpkg-command-examples/
