@@ -9,6 +9,12 @@ make O=o_usbarmory ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- menuconfig
 make O=o_usbarmory ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- -j4 deb-pkg
 ```
 
+### Package extraction
+Copying in a kernel, for example.
+```
+dpkg-deb -x random-package-0.1.deb /mnt/usbarmory
+```
+
 ### Adding sources to Debian
 ```
 chroot /mnt # not necessary if you're doing this on the Armory itself
