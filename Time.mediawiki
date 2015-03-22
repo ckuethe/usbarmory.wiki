@@ -4,6 +4,8 @@ Among the additional packages that should be installed are ntpdate and ntp; thes
 
 Some Unix-like operating systems (eg. [[NetBSD|http://cvsweb.netbsd.org/bsdweb.cgi/src/sys/kern/kern_todr.c?rev=1.37]]) are able to approximate the time from the filesystem. Here's a way to emulate that, so in the absence of network time you can at least count power-on time.
 
+And if I'd bothered to maybe google this, I'd've found that `apt-get install fake-hwclock` does this for me.
+
 ```
 #cat > init.d/fstime.sh <<EOF
 #!/bin/sh
