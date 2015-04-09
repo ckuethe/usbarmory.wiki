@@ -18,10 +18,8 @@ analyzing CPU 0:
   cpufreq stats: 167 MHz:53.33%, 400 MHz:11.50%, 800 MHz:7.08%, 1000 MHz:28.08%  (36)
 </pre>
 
-* over-/under-clocking?
-  * u-boot setup?
-  * something that linux can do?
-  * might to be something uboot does
+Overclocking and underclocking from the nominal 800 MHz speed of the USB Armory works.
+
 * hibernate/resume to disk?
   * https://wiki.archlinux.org/index.php/Suspend_and_hibernate
   * http://elinux.org/ARM_Hibernation
