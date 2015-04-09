@@ -1,8 +1,6 @@
 The UsbArmory doesn't have a battery-backed real time clock, so it forgets the time at reboot.
 
-Some Unix-like operating systems (eg. [[NetBSD|http://cvsweb.netbsd.org/bsdweb.cgi/src/sys/kern/kern_todr.c?rev=1.37]]) are able to approximate the time from the filesystem. Here's a way to emulate that, so in the absence of network time you can at least count power-on time.
-
-As it happens [[fake-hwclock|https://packages.debian.org/search?keywords=fake-hwclock]] does this already, but here's a way to do that by hand.
+Some Unix-like operating systems (eg. [[NetBSD|http://cvsweb.netbsd.org/bsdweb.cgi/src/sys/kern/kern_todr.c?rev=1.37]]) are able to approximate the time from the filesystem. Debian-based systems can use [[fake-hwclock|https://packages.debian.org/search?keywords=fake-hwclock]], and here's a way to do that by hand.
 
 Among the additional packages that should be installed are ntpdate and ntp; these can be used to set the clock as soon as network is available, and then maintain time as long as power is available.
 
