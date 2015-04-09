@@ -1,6 +1,6 @@
 * cpu governors
   * cpuidle
-  * cpufreq - nope, not supported on IMX5 (https://www.kernel.org/doc/Documentation/cpu-freq/user-guide.txt)
+  * cpufreq - [kernel documentation](https://www.kernel.org/doc/Documentation/cpu-freq/user-guide.txt) suggests that cpufreq is unsupported, but [CPUFREQ_DT works](https://github.com/inversepath/usbarmory/commit/66e47a83f867ae99d33e301f0626529472587c3f)
 * over-/under-clocking?
   * u-boot setup?
   * something that linux can do?
