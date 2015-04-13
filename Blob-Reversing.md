@@ -1,6 +1,6 @@
 The USB Armory is intended to be a fully open platform. In order for this to be true, everything must be available for audit: apps, kernel, bootloader, and firmware. 
 
-There is a [boot rom dumper](https://github.com/ckuethe/usbarmory_upstream/blob/master/software/util/imx53_bootrom-dump.c) which will allow us to inspect the ROM inside the i.MX53. Eventually inspect the firmware of the SD cards should also be analyzed.
+There is a [boot rom dumper](https://github.com/ckuethe/usbarmory_upstream/blob/master/software/util/imx53_bootrom-dump.c) which will allow us to [inspect the ROM](https://github.com/inversepath/usbarmory/issues/14) inside the i.MX53. Eventually inspect the firmware of the SD cards should also be analyzed.
 
     # imx53_bootrom-dump 0 16 > bootrom-0-16k.bin
     # imx53_bootrom-dump 0x404000 48 > bootrom-1-48k.bin
