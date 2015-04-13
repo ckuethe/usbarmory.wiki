@@ -1,0 +1,28 @@
+The USB Armory is intended to be a fully open platform. In order for this to be true, everything must be available for audit: apps, kernel, bootloader, and firmware. 
+
+There is a [boot rom dumper](https://github.com/ckuethe/usbarmory_upstream/blob/master/software/util/imx53_bootrom-dump.c) which will allow us to inspect the ROM inside the i.MX53. Eventually inspect the firmware of the SD cards should also be analyzed.
+
+    # imx53_bootrom-dump 0 16 > bootrom-0-16k.bin
+    # imx53_bootrom-dump 0x404000 48 > bootrom-1-48k.bin
+    # cat bootrom-0-16k.bin > image.bin
+    # truncate --size 4m image.bin
+    # cat bootrom-1-48k.bin >> image.bin
+
+Consult &sect;7.4.1 of IMX53RM (i.MX53 Multimedia Applications Processor Reference Manual); table 7-2 illustrates the memory mapping.
+
+Additionally, &sect;7.10 describes some functions of the HAB library:
+> The RVT table contains the pointers to the HAB API functions and is located at 0x00000094
+
+> The HAB ... includes a software implementation of SHA-256 for cases where a hardware accelerator cannot be used. The core RSA signature verification operations are performed by a software implementation contained in the HAB library. The main features supported by HAB are X.509 Public key certificate ... [and] CMS signature format support
+
+Reading List
+------------
+- http://www.rockbox.org/wiki/ObjdumpGuide
+- http://chdk.wikia.com/wiki/GPL_Disassembling
+- http://bunniefoo.com/bunnie/sdcard-30c3-pub.pdf
+- https://youtu.be/r3GDPwIuRKI
+- https://www.blackhat.com/presentations/bh-europe-04/bh-eu-04-dehaas/bh-eu-04-dehaas.pdf
+- http://beginners.re/Reverse_Engineering_for_Beginners-en.pdf
+- http://www.mathyvanhoef.com/2013/12/reversing-and-exploiting-arm-binaries.html
+- http://hexblog.com/files/recon%202010%20Skochinsky.pdf
+- http://doar-e.github.io/blog/2014/04/30/corrupting-arm-evt/
