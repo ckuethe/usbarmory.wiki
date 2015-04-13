@@ -15,6 +15,17 @@ Additionally, &sect;7.10 describes some functions of the HAB library:
 
 > The HAB ... includes a software implementation of SHA-256 for cases where a hardware accelerator cannot be used. The core RSA signature verification operations are performed by a software implementation contained in the HAB library. The main features supported by HAB are X.509 Public key certificate ... [and] CMS signature format support
 
+Also of interest is &sect;7.4.5 which says:
+> The exception vectors located at the start of iROM are used to map all the ARM exceptions (except the reset exception) to a duplicate exception vector table in internal RAM. During the boot phase, the iRAM vectors point to the serial downloader in iROM.
+
+Things to consider:
+- SHA-256 constants will likely be found in the ROM
+- X.509 certificate parser will be found
+- RSA signature verification will be found
+- i.MX53 has a USB downloader: find instructions relating to USB
+- SAHARAv4 may be used: find instructions that call it
+- When secure boot is active, the processor will probably reset if signature checks fail. Look for resets...
+
 Reading List
 ------------
 - http://www.rockbox.org/wiki/ObjdumpGuide
