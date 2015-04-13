@@ -1,7 +1,6 @@
 [[uBoot]] is the boot-loader used to do some initial hardware setup, load more executable code (ie. Linux), and transfer control to it. [[uBoot]] supports many different devices, and it is necessary to compile a binary for each board type in use.
 
-A patch to add USB Armory support has been posted to the [[u-boot mailing list|http://patchwork.ozlabs.org/patch/443008/]] for review; it applies and produces a working binary with [[a74ef40|https://github.com/u-boot/u-boot/commit/a74ef40a471d9d4bffb36a8c89744cf6fd631e6f]]
-
+USB Armory is officially supported as of [[U-Boot 2015.04|https://github.com/u-boot/u-boot/commit/3bf801a2176e3330a3ef696d974d0d198d99b7e9]]
 ```
 => version
 U-Boot 2015.04-rc3-00209-ga74ef40-dirty (Mar 15 2015 - 22:04:22)
