@@ -8,7 +8,7 @@ There is a [boot rom dumper](https://github.com/ckuethe/usbarmory_upstream/blob/
     # truncate --size 4m image.bin
     # cat bootrom-1-48k.bin >> image.bin
 
-Consult &sect;7.4.1 of IMX53RM (i.MX53 Multimedia Applications Processor Reference Manual); table 7-2 illustrates the memory mapping.
+Consult &sect;7.4.1 of IMX53RM (i.MX53 Multimedia Applications Processor Reference Manual); figure 7-2 illustrates the memory mapping.
 
 Additionally, &sect;7.10 describes some functions of the HAB library:
 > The RVT table contains the pointers to the HAB API functions and is located at 0x00000094
