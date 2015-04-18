@@ -31,7 +31,7 @@ Useful things
 - SHA256 initial registers are at 0x40b094
 - SHA256 round constants are at 0x40b0b4
 - 0x40a2bc is a function that seems to explain math errors
-- 
+
 
 Reading List
 ------------
