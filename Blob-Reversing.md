@@ -19,12 +19,19 @@ Also of interest is &sect;7.4.5 which says:
 > The exception vectors located at the start of iROM are used to map all the ARM exceptions (except the reset exception) to a duplicate exception vector table in internal RAM. During the boot phase, the iRAM vectors point to the serial downloader in iROM.
 
 Things to consider:
-- SHA-256 constants will likely be found in the ROM
 - X.509 certificate parser will be found
 - RSA signature verification will be found
 - i.MX53 has a USB downloader: find instructions relating to USB
 - SAHARAv4 may be used: find instructions that call it
 - When secure boot is active, the processor will probably reset if signature checks fail. Look for resets...
+- as you reverse things, name your subroutines descriptively until you understand their true names
+
+Useful things
+-------------
+- SHA256 initial registers are at 0x40b094
+- SHA256 round constants are at 0x40b0b4
+- 0x40a2bc is a function that seems to explain math errors
+- 
 
 Reading List
 ------------
