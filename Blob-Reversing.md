@@ -24,7 +24,8 @@ Things to consider:
 - i.MX53 has a USB downloader: find instructions relating to USB
 - SAHARAv4 may be used: find instructions that call it
 - When secure boot is active, the processor will probably reset if signature checks fail. Look for resets...
-- as you reverse things, name your subroutines descriptively until you understand their true names
+- get friendly with the datasheet and register maps. there's a really good chance that every time you see ``53fd4000`` something nearby is messing with the clock control module
+- as you reverse things, name your subroutines descriptively until you understand their true names eg. ``sub_218_wait_for_pll_ready``
 
 Useful things
 -------------
