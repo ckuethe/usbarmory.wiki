@@ -32,6 +32,7 @@ Things to consider:
 - sometimes the call graph makes more sense, other times the pseudocode is easier. switch back and forth, name memory locations, annotate function names until it all makes sense
 - watch out for disassembly that doesn't make sense.
 
+
     ...
     0040abd4         movs       r0, r0
     0040abd6         movs       r0, r0
@@ -50,10 +51,10 @@ Observations
 - SHA256 round constants are at ``0x40b0b4``
 - SHA256-related functions start at ``0x40600a``
 - ``0x40a2bc`` is a function that seems to explain math errors
-- ``0x407ff8
+- ``0x407ff8`` appears to extract integers and change their endianness (ASN.1 parser?)
 - ``0x403a9a`` appears to extract 1/2/4-byte integers from a buffer (ASN.1 parser?)
 - ``0x403ab6`` copies 1/2/4 byte from one pointer to another
-- 
+
 
 Reading List
 ------------
