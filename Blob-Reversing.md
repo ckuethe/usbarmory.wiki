@@ -30,17 +30,17 @@ Things to consider:
 - get friendly with the datasheet and register maps. there's a really good chance that every time you see ``53fd4000`` something nearby is messing with the clock control module. take a few passes through the assembly listing and annotate potential register accesses
 - as you reverse things, name your subroutines descriptively until you understand their true names eg. ``sub_218_wait_for_pll_ready``
 - sometimes the call graph makes more sense, other times the pseudocode is easier. switch back and forth, name memory locations, annotate function names until it all makes sense
-- watch out for disassembly that doesn't make sense.
+- watch out for disassembly that doesn't make sense. the example below is probably interpreting a lot of zeroes as code.
 
-
-    ...
-    0040abd4         movs       r0, r0
-    0040abd6         movs       r0, r0
-    0040abd8         movs       r0, r0
-    0040abda         movs       r0, r0
-    0040abdc         movs       r0, r0
-    0040abde         movs       r0, r0
-    ...
+<pre>
+...
+0040abd4         movs       r0, r0
+0040abd6         movs       r0, r0
+0040abd8         movs       r0, r0
+0040abda         movs       r0, r0
+0040abdc         movs       r0, r0
+0040abde         movs       r0, r0
+...</pre>
 
 Observations
 ------------
