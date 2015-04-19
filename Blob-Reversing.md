@@ -18,7 +18,10 @@ Additionally, &sect;7.10 describes some functions of the HAB library:
 Also of interest is &sect;7.4.5 which says:
 > The exception vectors located at the start of iROM are used to map all the ARM exceptions (except the reset exception) to a duplicate exception vector table in internal RAM. During the boot phase, the iRAM vectors point to the serial downloader in iROM.
 
+[Hopper](http://www.hopperapp.com/) is awesome for this.
+
 Things to consider:
+-------------------
 - X.509 certificate parser will be found
 - RSA signature verification will be found
 - i.MX53 has a USB downloader: find instructions relating to USB
@@ -26,13 +29,31 @@ Things to consider:
 - When secure boot is active, the processor will probably reset if signature checks fail. Look for resets...
 - get friendly with the datasheet and register maps. there's a really good chance that every time you see ``53fd4000`` something nearby is messing with the clock control module. take a few passes through the assembly listing and annotate potential register accesses
 - as you reverse things, name your subroutines descriptively until you understand their true names eg. ``sub_218_wait_for_pll_ready``
+- sometimes the call graph makes more sense, other times the pseudocode is easier. switch back and forth, name memory locations, annotate function names until it all makes sense
+- watch out for disassembly that doesn't make sense.
 
-Useful things
--------------
-- SHA256 initial registers are at 0x40b094
-- SHA256 round constants are at 0x40b0b4
-- 0x40a2bc is a function that seems to explain math errors
+    ...
+    0040abd4         movs       r0, r0
+    0040abd6         movs       r0, r0
+    0040abd8         movs       r0, r0
+    0040abda         movs       r0, r0
+    0040abdc         movs       r0, r0
+    0040abde         movs       r0, r0
+    ...
 
+Observations
+------------
+- the boot rom operates mostly in Thumb mode
+- there are a few places where the processor will apparently deadlock itself 
+- USB identification strings are at ``0x40bad4``
+- SHA256 initial registers are at ``0x40b094``
+- SHA256 round constants are at ``0x40b0b4``
+- SHA256-related functions start at ``0x40600a``
+- ``0x40a2bc`` is a function that seems to explain math errors
+- ``0x407ff8
+- ``0x403a9a`` appears to extract 1/2/4-byte integers from a buffer (ASN.1 parser?)
+- ``0x403ab6`` copies 1/2/4 byte from one pointer to another
+- 
 
 Reading List
 ------------
@@ -45,3 +66,4 @@ Reading List
 - http://www.mathyvanhoef.com/2013/12/reversing-and-exploiting-arm-binaries.html
 - http://hexblog.com/files/recon%202010%20Skochinsky.pdf
 - http://doar-e.github.io/blog/2014/04/30/corrupting-arm-evt/
+- https://sites.google.com/site/shihsung/rc32xxx-soc/analyze-firmware
