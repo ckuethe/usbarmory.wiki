@@ -45,7 +45,8 @@ Things to consider:
 Observations
 ------------
 - the boot rom operates mostly in Thumb mode
-- there are a few places where the processor will apparently deadlock itself 
+- there are a few places where the processor will apparently deadlock itself
+- watchdog setup happens at ``0x40009e``
 - USB identification strings are at ``0x40bad4``
 - SHA256 initial registers are at ``0x40b094``
 - SHA256 round constants are at ``0x40b0b4``
