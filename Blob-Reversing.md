@@ -34,12 +34,12 @@ Things to consider:
 
 <pre>
 ...
-0040abd4         movs       r0, r0
-0040abd6         movs       r0, r0
-0040abd8         movs       r0, r0
-0040abda         movs       r0, r0
-0040abdc         movs       r0, r0
-0040abde         movs       r0, r0
+0040ebd4         movs       r0, r0
+0040ebd6         movs       r0, r0
+0040ebd8         movs       r0, r0
+0040ebda         movs       r0, r0
+0040ebdc         movs       r0, r0
+0040ebde         movs       r0, r0
 ...</pre>
 
 Observations
@@ -48,7 +48,7 @@ Observations
 - there are a few places where the processor will apparently deadlock itself (probably either entering deep sleep or halting for debugger attach)
 
 ###Functions
-- ``0x000574`` enable clock gates for peripheral
+- ``0x000574`` enable clock gates for peripheral (NOTE: 0-20 are valid, still a few cases to identify)
   * case  1: eSDHC1
   * case  2: eSDHC2
   * case  3: eSDHC3
@@ -74,12 +74,12 @@ Observations
 - ``0x4040f2`` disable watchdog power down counter
 - ``0x404924`` enter USB/UART polling loop, if activity is detected, run serial downloader
 - ``0x405b9c`` __aeabi_memcpy()
-- ``0x405c44`` wait for n general purpose timer ticks
+- ``0x405c44`` wait for _n_ general purpose timer ticks to elapse
 - ``0x405c72`` set general purpose timer OF1 trigger value
 - ``0x405c92`` get general purpose timer OF1 value
 - ``0x405ca0`` disable general purpose timer
-- ``0x407a9a`` appears to extract 1/2/4-byte integers from a buffer (ASN.1 parser?)
 - ``0x407a86`` memcpy()
+- ``0x407a9a`` appears to extract 1/2/4-byte integers from a buffer (ASN.1 parser?)
 - ``0x407ab6`` copies 1/2/4 byte from one pointer to another
 - ``0x40a00a`` start of SHA256-related functions
 - ``0x40bff8`` appears to extract integers and change their endianness (ASN.1 parser?)
@@ -91,7 +91,7 @@ Observations
 - ``0x40e568`` reset vector target; init registers, disable interrupts, setup stack
 - ``0x40e5b0`` write L1 TTEs
 - ``0x40e624`` zero target memory region in 32 bit chunks
-- ``0x405b9c`` copy 32bit aligned words (part of __aeabi_memcpy family)
+- ``0x40e674`` copy 32 bit aligned words (part of __aeabi_memcpy family)
 - ``0x40e6c8`` disable data and instruction caches
 - ``0x40e76c`` invalidate data cache
 - ``0x40e884`` shutdown MMU
@@ -101,7 +101,7 @@ Observations
 ###rodata contents
 - SHA256 initial registers are at ``0x40f094``
 - SHA256 round constants are at ``0x40f0b4``
-- USB descriptor structs are in rodata at ``0x40fa36 - 0x40fb9a``
+- USB descriptor structs are at ``0x40fa36 - 0x40fb9a``
 - USB identification strings are at ``0x40fad4``
 
 Reading List
