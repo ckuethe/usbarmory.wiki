@@ -45,17 +45,64 @@ Things to consider:
 Observations
 ------------
 - the boot rom operates mostly in Thumb mode
-- there are a few places where the processor will apparently deadlock itself
-- watchdog setup happens at ``0x40009e``
-- USB identification strings are at ``0x40bad4``
-- SHA256 initial registers are at ``0x40b094``
-- SHA256 round constants are at ``0x40b0b4``
-- SHA256-related functions start at ``0x40600a``
-- ``0x40a2bc`` is a function that seems to explain math errors
-- ``0x407ff8`` appears to extract integers and change their endianness (ASN.1 parser?)
-- ``0x403a9a`` appears to extract 1/2/4-byte integers from a buffer (ASN.1 parser?)
-- ``0x403ab6`` copies 1/2/4 byte from one pointer to another
+- there are a few places where the processor will apparently deadlock itself (probably either entering deep sleep or halting for debugger attach)
 
+###Functions
+- ``0x000574`` enable clock gates for peripheral
+  * case  1: eSDHC1
+  * case  2: eSDHC2
+  * case  3: eSDHC3
+  * case  4: eSDHC4
+  * case  5: I2C1
+  * case  6: I2C2
+  * case  7: I2C3
+  * case  8: ECSPI1
+  * case  9: ECSPI2
+  * case 10: CSPI
+  * case 15: UART1
+  * case 16: UART2
+  * case 17: UART3
+  * case 18: UART4
+  * case 19: UART5
+- ``0x001be0`` main()
+- ``0x001d86`` setup exception vectors, copy rodata, do secure init, jump to main()
+- ``0x404000`` read GPIO pad status
+- ``0x404010`` write GPIO data
+- ``0x40407e`` write IOMUXC control register
+- ``0x404090`` refresh watchdog timeout counter
+- ``0x40409e`` setup watchdog
+- ``0x4040f2`` disable watchdog power down counter
+- ``0x404924`` enter USB/UART polling loop, if activity is detected, run serial downloader
+- ``0x405b9c`` __aeabi_memcpy()
+- ``0x405c44`` wait for n general purpose timer ticks
+- ``0x405c72`` set general purpose timer OF1 trigger value
+- ``0x405c92`` get general purpose timer OF1 value
+- ``0x405ca0`` disable general purpose timer
+- ``0x407a9a`` appears to extract 1/2/4-byte integers from a buffer (ASN.1 parser?)
+- ``0x407a86`` memcpy()
+- ``0x407ab6`` copies 1/2/4 byte from one pointer to another
+- ``0x40a00a`` start of SHA256-related functions
+- ``0x40bff8`` appears to extract integers and change their endianness (ASN.1 parser?)
+- ``0x40e2bc`` decode SIGFPE reason to string
+- ``0x40e364`` possibly a puts() implementation
+- ``0x40e508`` return from exception
+- ``0x40e510`` disable interrupts for entering deep sleep mode
+- ``0x40e55c`` exception vector(s) target
+- ``0x40e568`` reset vector target; init registers, disable interrupts, setup stack
+- ``0x40e5b0`` write L1 TTEs
+- ``0x40e624`` zero target memory region in 32 bit chunks
+- ``0x405b9c`` copy 32bit aligned words (part of __aeabi_memcpy family)
+- ``0x40e6c8`` disable data and instruction caches
+- ``0x40e76c`` invalidate data cache
+- ``0x40e884`` shutdown MMU
+- ``0x40e8f4`` wait for interrupt
+- ``0x40e8fc`` disable VFP (CP11 and CP10 access)
+
+###rodata contents
+- SHA256 initial registers are at ``0x40f094``
+- SHA256 round constants are at ``0x40f0b4``
+- USB descriptor structs are in rodata at ``0x40fa36 - 0x40fb9a``
+- USB identification strings are at ``0x40fad4``
 
 Reading List
 ------------
