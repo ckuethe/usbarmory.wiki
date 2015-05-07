@@ -15,7 +15,7 @@ Additionally, &sect;7.10 describes some functions of the HAB library:
 Also of interest is &sect;7.4.5 which says:
 > The exception vectors located at the start of iROM are used to map all the ARM exceptions (except the reset exception) to a duplicate exception vector table in internal RAM. During the boot phase, the iRAM vectors point to the serial downloader in iROM.
 
-[Hopper](http://www.hopperapp.com/) is awesome for this.
+[Hopper](http://www.hopperapp.com/) is awesome for this. If you want to play along, I wrote [some scripts](https://github.com/phracker/HopperScripts/pull/21) to import and export annotations, and some of the observations can be seen [here](https://gist.github.com/ckuethe/c94c045b61867d0979de)
 
 Things to consider:
 -------------------
