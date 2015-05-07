@@ -87,7 +87,7 @@ Observations
 - ``0x40e55c`` exception vector(s) target
 - ``0x40e568`` reset vector target; init registers, disable interrupts, setup stack
 - ``0x40e5b0`` write L1 TTEs
-- ``0x40e624`` zero target memory region in 32 bit chunks, probably bzero()
+- ``0x40e624`` zero target memory region in 32 bit chunks, like bzero()
 - ``0x40e674`` copy 32 bit aligned words (part of __aeabi_memcpy family)
 - ``0x40e6c8`` disable data and instruction caches
 - ``0x40e76c`` invalidate data cache
