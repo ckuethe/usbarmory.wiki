@@ -113,3 +113,4 @@ Reading List
 - http://hexblog.com/files/recon%202010%20Skochinsky.pdf
 - http://doar-e.github.io/blog/2014/04/30/corrupting-arm-evt/
 - https://sites.google.com/site/shihsung/rc32xxx-soc/analyze-firmware
+- http://bhduan.blogspot.com/2007/11/arm-coprocessor-cp15-summary.html
