@@ -114,3 +114,4 @@ Reading List
 - http://doar-e.github.io/blog/2014/04/30/corrupting-arm-evt/
 - https://sites.google.com/site/shihsung/rc32xxx-soc/analyze-firmware
 - http://bhduan.blogspot.com/2007/11/arm-coprocessor-cp15-summary.html
+- https://github.com/boundarydevices/devregs/blob/master/dat/devregs_imx53.dat
