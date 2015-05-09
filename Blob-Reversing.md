@@ -1,22 +1,12 @@
 The USB Armory is intended to be a fully open platform.
-While this is mostly true already (uBoot, Linux, and userland are open source) our trust is rooted in some magic hidden inside the i.MX53 ROM and its proprietary High Assurance Boot sytem.
+While this is mostly true already (uBoot, Linux, and userland are open source) our trust is rooted in some magic hidden inside the i.MX53 ROM and its proprietary High Assurance Boot system.
 
 There is a
 [boot ROM dumper](https://github.com/ckuethe/usbarmory_upstream/blob/master/software/util/imx53_bootrom-dump.c)
 which will allow us to
 [inspect the ROM](https://github.com/inversepath/usbarmory/issues/14) inside the i.MX53.
-[Converting the ROM dump to ELF](https://github.com/ckuethe/usbarmory/blob/master/misc/bootromlink.sh),
+Converting the [ROM dump to ELF](https://github.com/ckuethe/usbarmory/blob/master/misc/bootromlink.sh),
 will make disassembly and analysis easier.
-
-Eventually the firmware of the SD cards should also be analyzed.
-Once we get HAB to work, a hostile SD card should be less of a concern.
-Bunnie did some interesting work that may be useful:
-[[1](http://bunniefoo.com/bunnie/sdcard-30c3-pub.pdf)]
-[[2](http://www.bunniestudios.com/blog/?p=2297)]
-[[3](http://www.bunniestudios.com/blog/?page_id=1022)]
-[[4](http://www.bunniestudios.com/blog/?p=3554)]
-[[5](http://youtu.be/CPEzLNh5YIo)]
-
 
     # imx53_bootrom-dump 0 16 > bootrom-0-16k.bin
     # imx53_bootrom-dump 0x404000 48 > bootrom-1-48k.bin
@@ -32,6 +22,15 @@ Also of interest is &sect;7.4.5 which says:
 > The exception vectors located at the start of iROM are used to map all the ARM exceptions (except the reset exception) to a duplicate exception vector table in internal RAM. During the boot phase, the iRAM vectors point to the serial downloader in iROM.
 
 [Hopper](http://www.hopperapp.com/) is awesome for this. If you want to play along, I wrote [some scripts](https://github.com/phracker/HopperScripts/pull/21) to import and export annotations, and some of the observations can be seen [here](https://gist.github.com/ckuethe/c94c045b61867d0979de)
+
+Eventually the firmware of the SD cards should also be analyzed.
+Once we get HAB to work, a hostile SD card should be less of a concern.
+Bunnie did some interesting work that may be useful:
+[[1](http://bunniefoo.com/bunnie/sdcard-30c3-pub.pdf)]
+[[2](http://www.bunniestudios.com/blog/?p=2297)]
+[[3](http://www.bunniestudios.com/blog/?page_id=1022)]
+[[4](http://www.bunniestudios.com/blog/?p=3554)]
+[[5](http://youtu.be/CPEzLNh5YIo)]
 
 Things to consider:
 -------------------
