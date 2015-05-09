@@ -1,6 +1,22 @@
-The USB Armory is intended to be a fully open platform. In order for this to be true, everything must be available for audit: apps, kernel, bootloader, and firmware. 
+The USB Armory is intended to be a fully open platform.
+While this is mostly true already (uBoot, Linux, and userland are open source) our trust is rooted in some magic hidden inside the i.MX53 ROM and its proprietary High Assurance Boot sytem.
 
-There is a [boot rom dumper](https://github.com/ckuethe/usbarmory_upstream/blob/master/software/util/imx53_bootrom-dump.c) which will allow us to [inspect the ROM](https://github.com/inversepath/usbarmory/issues/14) inside the i.MX53. Eventually inspect the firmware of the SD cards should also be analyzed. A tool has been created to [convert the rom dump to ELF](https://github.com/ckuethe/usbarmory/blob/master/misc/bootromlink.sh), which might make disassembly easier.
+There is a
+[boot ROM dumper](https://github.com/ckuethe/usbarmory_upstream/blob/master/software/util/imx53_bootrom-dump.c)
+which will allow us to
+[inspect the ROM](https://github.com/inversepath/usbarmory/issues/14) inside the i.MX53.
+[Converting the ROM dump to ELF](https://github.com/ckuethe/usbarmory/blob/master/misc/bootromlink.sh),
+will make disassembly and analysis easier.
+
+Eventually the firmware of the SD cards should also be analyzed.
+Once we get HAB to work, a hostile SD card should be less of a concern.
+Bunnie did some interesting work that may be useful:
+[[1](http://bunniefoo.com/bunnie/sdcard-30c3-pub.pdf)]
+[[2](http://www.bunniestudios.com/blog/?p=2297)]
+[[3](http://www.bunniestudios.com/blog/?page_id=1022)]
+[[4](http://www.bunniestudios.com/blog/?p=3554)]
+[[5](http://youtu.be/CPEzLNh5YIo)]
+
 
     # imx53_bootrom-dump 0 16 > bootrom-0-16k.bin
     # imx53_bootrom-dump 0x404000 48 > bootrom-1-48k.bin
@@ -101,8 +117,6 @@ Reading List
 ------------
 - http://www.rockbox.org/wiki/ObjdumpGuide
 - http://chdk.wikia.com/wiki/GPL_Disassembling
-- http://bunniefoo.com/bunnie/sdcard-30c3-pub.pdf
-- https://youtu.be/r3GDPwIuRKI
 - https://www.blackhat.com/presentations/bh-europe-04/bh-eu-04-dehaas/bh-eu-04-dehaas.pdf
 - http://beginners.re/Reverse_Engineering_for_Beginners-en.pdf
 - http://www.mathyvanhoef.com/2013/12/reversing-and-exploiting-arm-binaries.html
