@@ -41,7 +41,8 @@ Things to consider:
 - When secure boot is active, the processor will probably reset if signature checks fail. Look for resets...
 - get friendly with the datasheet and register maps. there's a really good chance that every time you see ``53fd4000`` something nearby is messing with the clock control module. take a few passes through the assembly listing and annotate potential register accesses. Boundarydevices did a really great [i.MX53 Register Map](https://github.com/boundarydevices/devregs/blob/master/dat/devregs_imx53.dat), which I should try use to generate automatic annotations.
 - As you reverse things, name your subroutines descriptively until you understand their true names eg. ``sub_218_wait_for_pll_ready``
-- Look for patterns - lots of 0x53f____ or 0x63f____, those are probably register accesses; lots of 0x0040____ might be pointers to other code or data  
+- Look for patterns - lots of 0x53f____ or 0x63f____, those are probably register accesses; lots of 0x0040____ might be pointers to other code or data
+- now that the ELF converter creates memory segments for all the registers, individual addresses can be named and crossreferenced
 - sometimes the call graph makes more sense, other times the pseudocode is easier. switch back and forth, name memory locations, annotate function names until it all makes sense
 - watch out for disassembly that doesn't make sense. the example below is probably interpreting a lot of zeroes as code.
 
