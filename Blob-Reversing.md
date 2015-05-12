@@ -37,9 +37,9 @@ Things to consider:
 - X.509 certificate parser will be found
 - RSA signature verification will be found
 - i.MX53 has a USB downloader: find instructions relating to USB
-- SAHARAv4 may be used: find instructions that call it
+- SAHARAv4 may be used: look for references to its memory address
 - When secure boot is active, the processor will probably reset if signature checks fail. Look for resets...
-- get friendly with the datasheet and register maps. there's a really good chance that every time you see ``53fd4000`` something nearby is messing with the clock control module. take a few passes through the assembly listing and annotate potential register accesses. Boundarydevices did a really great [i.MX53 Register Map](https://github.com/boundarydevices/devregs/blob/master/dat/devregs_imx53.dat), which I should try use to generate automatic annotations.
+- get friendly with the datasheet and register maps. there's a really good chance that every time you see ``53fd4000`` something nearby is messing with the clock control module. take a few passes through the assembly listing and annotate potential register accesses. Boundarydevices did a really great [i.MX53 Register Map](https://github.com/boundarydevices/devregs/blob/master/dat/devregs_imx53.dat), which I should try use to generate automatic annotations. This is done now, and it's very interesting.
 - As you reverse things, name your subroutines descriptively until you understand their true names eg. ``sub_218_wait_for_pll_ready``
 - Look for patterns - lots of 0x53f____ or 0x63f____, those are probably register accesses; lots of 0x0040____ might be pointers to other code or data
 - now that the ELF converter creates memory segments for all the registers, individual addresses can be named and crossreferenced
