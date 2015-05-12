@@ -1,15 +1,12 @@
 The USB Armory is intended to be a fully open platform.
 While this is mostly true already (uBoot, Linux, and userland are open source) our trust is rooted in some magic hidden inside the i.MX53 ROM and its proprietary High Assurance Boot system.
 
-There is a
-[boot ROM dumper](https://github.com/ckuethe/usbarmory_upstream/blob/master/software/util/imx53_bootrom-dump.c)
-which will allow us to
-[inspect the ROM](https://github.com/inversepath/usbarmory/issues/14) inside the i.MX53.
-Converting the [ROM dump to ELF](https://github.com/ckuethe/usbarmory/blob/master/misc/bootromlink.sh),
-will make disassembly and analysis easier.
+Begin by extracting the boot ROM:
 
     # imx53_bootrom-dump 0 16 > bootrom-0-16k.bin
     # imx53_bootrom-dump 0x404000 48 > bootrom-1-48k.bin
+
+Use the ROM to ELF converter to produce an ELF image that can be easily loaded into disassemblers like Hopper or IDA.
 
 Consult &sect;7.4.1 of IMX53RM (i.MX53 Multimedia Applications Processor Reference Manual); figure 7-2 illustrates the memory mapping.
 
@@ -20,8 +17,6 @@ Additionally, &sect;7.10 describes some functions of the HAB library:
 
 Also of interest is &sect;7.4.5 which says:
 > The exception vectors located at the start of iROM are used to map all the ARM exceptions (except the reset exception) to a duplicate exception vector table in internal RAM. During the boot phase, the iRAM vectors point to the serial downloader in iROM.
-
-[Hopper](http://www.hopperapp.com/) is awesome for this. If you want to play along, I wrote [some scripts](https://github.com/phracker/HopperScripts/pull/21) to import and export annotations, and some of the observations can be seen [here](https://gist.github.com/ckuethe/c94c045b61867d0979de)
 
 Eventually the firmware of the SD cards should also be analyzed.
 Once we get HAB to work, a hostile SD card should be less of a concern.
@@ -34,15 +29,15 @@ Bunnie did some interesting work that may be useful:
 
 Things to consider:
 -------------------
-- X.509 certificate parser will be found
-- RSA signature verification will be found
+- Try to identify the X.509 certificate parser
+- Try to identify RSA signature verification
+- <strike>Try to</strike> identify the SHA256 implementation
 - i.MX53 has a USB downloader: find instructions relating to USB
 - SAHARAv4 may be used: look for references to its memory address
 - When secure boot is active, the processor will probably reset if signature checks fail. Look for resets...
-- get friendly with the datasheet and register maps. there's a really good chance that every time you see ``53fd4000`` something nearby is messing with the clock control module. take a few passes through the assembly listing and annotate potential register accesses. Boundarydevices did a really great [i.MX53 Register Map](https://github.com/boundarydevices/devregs/blob/master/dat/devregs_imx53.dat), which I should try use to generate automatic annotations. This is done now, and it's very interesting.
+- Get friendly with the datasheet and register maps
 - As you reverse things, name your subroutines descriptively until you understand their true names eg. ``sub_218_wait_for_pll_ready``
-- Look for patterns - lots of 0x53f____ or 0x63f____, those are probably register accesses; lots of 0x0040____ might be pointers to other code or data
-- now that the ELF converter creates memory segments for all the registers, individual addresses can be named and crossreferenced
+- Look for patterns. Lots of ``0x53f____`` or ``0x63f____`` are probably register accesses; lots of ``0x0040____`` are probably be pointers.
 - sometimes the call graph makes more sense, other times the pseudocode is easier. switch back and forth, name memory locations, annotate function names until it all makes sense
 - watch out for disassembly that doesn't make sense. the example below is probably interpreting a lot of zeroes as code.
 
@@ -55,6 +50,14 @@ Things to consider:
 0040ebdc         movs       r0, r0
 0040ebde         movs       r0, r0
 ...</pre>
+
+###Useful Tools
+- [boot ROM dumper](https://github.com/ckuethe/usbarmory_upstream/blob/master/software/util/imx53_bootrom-dump.c)
+- [ROM dump to ELF converter](https://github.com/ckuethe/usbarmory/commit/0f9bffc93583abbe60b820e21d1756d6faa7642e)
+- [Hopper](http://www.hopperapp.com/)
+- [Hopper Annotation Sharing Scripts](https://github.com/ckuethe/HopperScripts/commit/37696d2c1b9475c5285525a78b619fce3f721396)
+- [ROM annotations](https://gist.github.com/ckuethe/c94c045b61867d0979de)
+- [Register Auto Labeler](https://github.com/ckuethe/usbarmory/commit/5b7ec3aa3ee4b0426c2baf0019bf8da0934e54c4)
 
 ###Functions
 - ``0x000574`` enable clock gates for peripheral (NOTE: 0-20 are valid, still a few cases to identify)
