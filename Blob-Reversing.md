@@ -29,8 +29,10 @@ Bunnie did some interesting work that may be useful:
 
 Things to consider:
 -------------------
+- Be lazy. If you can write a tool to automate drudge work, do it.
 - Try to identify the X.509 certificate parser
 - Try to identify [PKCS #1](http://en.wikipedia.org/wiki/PKCS_1) signature verification
+- Try to find the DCD/IVT parser
 - <strike>Try to</strike> identify the SHA256 implementation ``0x40a00a``
 - i.MX53 has a USB downloader: find instructions relating to USB
 - SAHARAv4 is used if possible: look for references to memory address ``0x63ff8000``
