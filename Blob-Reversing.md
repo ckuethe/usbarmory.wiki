@@ -37,6 +37,7 @@ Things to consider:
 - When secure boot is active, the processor will probably reset if signature checks fail. Look for resets...
 - Look for patterns. Lots of ``0x53f____`` or ``0x63f____`` are probably register accesses; lots of ``0x0040____`` are probably be pointers.
 - sometimes the call graph makes more sense, other times the pseudocode is easier. Switch back and forth, name memory locations, annotate function names until it all makes sense, eg. ``sub_218_wait_for_pll_ready`` or ``reset_watchdog``
+- name related functions consistently, eg. watchdog_reset, watchdog_reload, watchdog_shutdown, watchdog_configure_interval, ...
 - watch out for disassembly that doesn't make sense. the example below is probably interpreting a lot of zeroes as code.
 
 <pre>
