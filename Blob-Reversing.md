@@ -30,15 +30,13 @@ Bunnie did some interesting work that may be useful:
 Things to consider:
 -------------------
 - Try to identify the X.509 certificate parser
-- Try to identify RSA signature verification
-- <strike>Try to</strike> identify the SHA256 implementation
+- Try to identify [PKCS #1](http://en.wikipedia.org/wiki/PKCS_1) signature verification
+- <strike>Try to</strike> identify the SHA256 implementation ``0x40a00a``
 - i.MX53 has a USB downloader: find instructions relating to USB
-- SAHARAv4 may be used: look for references to its memory address
+- SAHARAv4 is used if possible: look for references to memory address ``0x63ff8000``
 - When secure boot is active, the processor will probably reset if signature checks fail. Look for resets...
-- Get friendly with the datasheet and register maps
-- As you reverse things, name your subroutines descriptively until you understand their true names eg. ``sub_218_wait_for_pll_ready``
 - Look for patterns. Lots of ``0x53f____`` or ``0x63f____`` are probably register accesses; lots of ``0x0040____`` are probably be pointers.
-- sometimes the call graph makes more sense, other times the pseudocode is easier. switch back and forth, name memory locations, annotate function names until it all makes sense
+- sometimes the call graph makes more sense, other times the pseudocode is easier. Switch back and forth, name memory locations, annotate function names until it all makes sense, eg. ``sub_218_wait_for_pll_ready`` or ``reset_watchdog``
 - watch out for disassembly that doesn't make sense. the example below is probably interpreting a lot of zeroes as code.
 
 <pre>
