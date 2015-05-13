@@ -36,6 +36,7 @@ Things to consider:
 - <strike>Try to</strike> identify the SHA256 implementation ``0x40a00a``
 - i.MX53 has a USB downloader: find instructions relating to USB
 - expect to find errors and contradictions in the documentation. Registers are misnamed, entire memory regions are teleported around. ugh.
+- The eFuse map is in the 25 page addendum at the end of the main reference manual. Ugh.
 - SAHARAv4 is used if possible: look for references to memory address ``0x63ff8000``
 - When secure boot is active, the processor will probably reset if signature checks fail. Look for resets...
 - Look for patterns. Lots of ``0x53f____`` or ``0x63f____`` are probably register accesses; lots of ``0x0040____`` are probably be pointers.
