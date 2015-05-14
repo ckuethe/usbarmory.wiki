@@ -40,6 +40,7 @@ Things to consider:
 - SAHARAv4 is used if possible: look for references to memory address ``0x63ff8000``
 - When secure boot is active, the processor will probably reset if signature checks fail. Look for resets...
 - Look for patterns. Lots of ``0x53f____`` or ``0x63f____`` are probably register accesses; lots of ``0x0040____`` are probably be pointers.
+- Look for small values like 0x00000005 or 0x00000010 at the end of a list of other pointer-like numbers. If there are n or 2*n, you might be looking at an array a of objects and its length... maybe.
 - sometimes the call graph makes more sense, other times the pseudocode is easier. Switch back and forth, name memory locations, annotate function names until it all makes sense, eg. ``sub_218_wait_for_pll_ready`` or ``reset_watchdog``
 - name related functions consistently, eg. watchdog_reset, watchdog_reload, watchdog_shutdown, watchdog_configure_interval, ...
 - watch out for disassembly that doesn't make sense. the example below is probably interpreting a lot of zeroes as code.
