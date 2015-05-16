@@ -33,7 +33,7 @@ Things to consider:
 - Try to identify the X.509 certificate parser
 - Try to identify [PKCS #1](http://en.wikipedia.org/wiki/PKCS_1) signature verification
 - Try to find the DCD/IVT parser
-- <strike>Try to</strike> identify the SHA256 implementation ``0x40a00a``
+- Identify the SHA256 implementation ``0x40a00a``
 - i.MX53 has a USB downloader: find instructions relating to USB
 - expect to find errors and contradictions in the documentation. Registers are misnamed, entire memory regions are teleported around. ugh.
 - The eFuse map is in the 25 page addendum at the end of the main reference manual. Ugh.
@@ -43,6 +43,7 @@ Things to consider:
 - Look for small values like 0x00000005 or 0x00000010 at the end of a list of other pointer-like numbers. If there are n or 2*n, you might be looking at an array a of objects and its length... maybe.
 - sometimes the call graph makes more sense, other times the pseudocode is easier. Switch back and forth, name memory locations, annotate function names until it all makes sense, eg. ``sub_218_wait_for_pll_ready`` or ``reset_watchdog``
 - name related functions consistently, eg. watchdog_reset, watchdog_reload, watchdog_shutdown, watchdog_configure_interval, ...
+- watch out for un-decoded bytes before a procedure, or procedures that don't begin with "push ... lr". The procedure detector may have guessed wrong.
 - watch out for disassembly that doesn't make sense. the example below is probably interpreting a lot of zeroes as code.
 
 <pre>
