@@ -120,6 +120,7 @@ Things to consider:
 - SHA256 round constants are at ``0x40f0b4``
 - USB descriptor structs are at ``0x40fa36 - 0x40fb9a``
 - USB identification strings are at ``0x40fad4``
+- USB VID/PID is at ``0x40fa38`` and ``0x40fa3c``
 
 Reading List
 ------------
